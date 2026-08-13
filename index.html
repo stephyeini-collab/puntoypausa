@@ -41,6 +41,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 
 /* NAV */
 .nav{display:flex;border-bottom:.5px solid var(--border);padding:0 20px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav-wrap{position:relative}
+.nav-fade{position:absolute;top:0;right:0;bottom:.5px;width:44px;pointer-events:none;background:linear-gradient(to right,rgba(15,15,15,0),var(--bg) 70%);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:var(--gold);font-size:20px;font-weight:700;opacity:1;transition:opacity .2s}
+.nav-fade.hide{opacity:0}
+.nav-fade-left{position:absolute;top:0;left:0;bottom:.5px;width:44px;pointer-events:none;background:linear-gradient(to left,rgba(15,15,15,0),var(--bg) 70%);display:flex;align-items:center;justify-content:flex-start;padding-left:6px;color:var(--gold);font-size:20px;font-weight:700;opacity:0;transition:opacity .2s}
+.nav-fade-left.show{opacity:1}
 .nav::-webkit-scrollbar{display:none}
 .nav-tab{padding:12px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;transition:all .2s}
 .nav-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
@@ -314,7 +319,8 @@ td{padding:9px 12px;vertical-align:middle}
  <button class="btn-cart" onclick="showCart()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span> Carrito</span> <span class="badge" id="cartCount">0</span></button>
  </div>
  </header>
- <nav class="nav">
+ <div class="nav-wrap">
+ <nav class="nav" id="navScroll">
  <button class="nav-tab on" data-sec="home">Inicio</button>
  <button class="nav-tab" data-sec="vacuum">Frozen Packs</button>
  <button class="nav-tab" data-sec="lunch">Lunch Box</button>
@@ -327,6 +333,9 @@ td{padding:9px 12px;vertical-align:middle}
   <button class="nav-tab" data-sec="membresia">Membresía</button>
   <button class="nav-tab" data-sec="factura">Facturación</button>
  </nav>
+ <div class="nav-fade" id="navFade">&rsaquo;</div>
+ <div class="nav-fade-left" id="navFadeLeft">&lsaquo;</div>
+</div>
 </div>
 
 <!-- HOME -->
@@ -2065,6 +2074,22 @@ function goSec(sec) {
 }
 
 function goHome() { goSec('home'); }
+
+(function() {
+  var navEl = document.getElementById('navScroll');
+  var fadeEl = document.getElementById('navFade');
+  var fadeLeftEl = document.getElementById('navFadeLeft');
+  if (!navEl || !fadeEl) return;
+  function updateFade() {
+    var atEnd = navEl.scrollLeft + navEl.clientWidth >= navEl.scrollWidth - 4;
+    var atStart = navEl.scrollLeft <= 4;
+    fadeEl.classList.toggle('hide', atEnd);
+    if (fadeLeftEl) fadeLeftEl.classList.toggle('show', !atStart);
+  }
+  navEl.addEventListener('scroll', updateFade);
+  window.addEventListener('resize', updateFade);
+  setTimeout(updateFade, 300);
+})();
 
 // ============================================================
 // PRODUCT TABLE
