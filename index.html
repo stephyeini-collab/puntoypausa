@@ -92,10 +92,12 @@ td{padding:9px 12px;vertical-align:middle}
 .lb-col-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
 .lb-col-hint{font-size:11px;color:var(--muted)}
 .lb-list-wrap{position:relative}
-.lb-list{max-height:340px;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
-.lb-list::-webkit-scrollbar{display:none}
-.lb-list-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,var(--s1));pointer-events:none;border-radius:0 0 var(--r) var(--r)}
-.lb-scroll-hint{text-align:center;font-size:10px;color:var(--muted);letter-spacing:.08em;padding:4px 0 6px;pointer-events:none}
+.lb-list{max-height:340px;overflow-y:auto;background:var(--bg);box-shadow:inset 0 8px 10px -8px rgba(0,0,0,.6),inset 0 -8px 10px -8px rgba(0,0,0,.6);scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.lb-list::-webkit-scrollbar{width:5px}
+.lb-list::-webkit-scrollbar-track{background:transparent}
+.lb-list::-webkit-scrollbar-thumb{background:var(--borderg);border-radius:4px}
+.lb-fade{position:absolute;bottom:0;left:0;right:0;height:40px;pointer-events:none;background:linear-gradient(to bottom,rgba(26,26,26,0),var(--s1) 75%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;color:var(--gold);font-size:15px;font-weight:700;opacity:1;transition:opacity .2s;border-radius:0 0 var(--r) var(--r)}
+.lb-fade.hide{opacity:0}
 .lb-opt{padding:9px 14px;border-bottom:.5px solid var(--border);cursor:pointer;font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.4;transition:all .15s}
 .lb-opt:last-child{border-bottom:none}
 .lb-opt:hover{background:var(--s2);color:var(--text)}
@@ -157,6 +159,8 @@ td{padding:9px 12px;vertical-align:middle}
 .ctr{display:flex;align-items:center;gap:8px}
 .ctr-btn{background:var(--s2);border:.5px solid var(--border);color:var(--text);border-radius:5px;width:28px;height:28px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
 .ctr-val{font-size:14px;min-width:24px;text-align:center}
+.ctr-input{font-size:14px;width:36px;text-align:center;background:var(--s2);border:.5px solid var(--border);border-radius:5px;color:var(--text);padding:4px 2px;-moz-appearance:textfield}
+.ctr-input::-webkit-outer-spin-button,.ctr-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .ctr-sub{font-size:12px;color:var(--gold);min-width:58px;text-align:right}
 
 /* CART */
@@ -325,8 +329,11 @@ td{padding:9px 12px;vertical-align:middle}
  <button class="nav-tab" data-sec="vacuum">Frozen Packs</button>
  <button class="nav-tab" data-sec="lunch">Lunch Box</button>
  <button class="nav-tab" data-sec="catering">Catering</button>
+ <button class="nav-tab" data-sec="catdias">Catering por Días</button>
   <button class="nav-tab" data-sec="eventos">Eventos Corporativos</button>
+  <button class="nav-tab" data-sec="colegios">Cafeterías de Colegios</button>
  <button class="nav-tab" data-sec="shabbat">Shabbat Packs</button>
+ <button class="nav-tab" data-sec="shiva">Shivá</button>
   <button class="nav-tab" data-sec="cursos">Cursos</button>
   <button class="nav-tab" data-sec="grazing">Tables &amp; Boards</button>
   <button class="nav-tab" data-sec="semilla">Querida Semilla</button>
@@ -408,14 +415,21 @@ td{padding:9px 12px;vertical-align:middle}
    </div>
  </div>
 
- <div style="margin-bottom:20px;background:rgba(201,169,110,0.08);border:.5px solid var(--borderg);border-radius:var(--r);padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.9">
-   <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-     <span style="font-size:16px">❄️</span>
-     <span style="font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.03em">Duración y conservación</span>
+ <div style="margin-bottom:20px;border:.5px solid var(--borderg);border-radius:var(--r);overflow:hidden">
+   <button onclick="toggleDuracion()" id="duracionBtn" style="width:100%;background:var(--s2);border:none;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left">
+     <div style="display:flex;align-items:center;gap:10px">
+       <span style="font-size:16px">❄️</span>
+       <span style="font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.03em">Duración y conservación</span>
+     </div>
+     <span id="duracionArrow" style="color:var(--muted);font-size:12px;transition:transform .2s">▼</span>
+   </button>
+   <div id="duracionBody" style="display:none;padding:16px;background:var(--s1);border-top:.5px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9">
+     Tus alimentos se conservan <b style="color:var(--text)">1 semana en refrigeración</b>, manteniendo su sabor y textura, y hasta <b style="color:var(--text)">3 meses en congelación</b>.<br>
+     <b style="color:var(--gold)">Importante:</b> una vez descongelado, no vuelvas a congelar el alimento — descongela solo la porción que vayas a consumir.
    </div>
-   Tus alimentos se conservan <b style="color:var(--text)">1 semana en refrigeración</b>, manteniendo su sabor y textura, y hasta <b style="color:var(--text)">3 meses en congelación</b>.<br>
-   <b style="color:var(--gold)">Importante:</b> una vez descongelado, no vuelvas a congelar el alimento — descongela solo la porción que vayas a consumir.
  </div>
+
+ <div id="loyaltyWidget" style="margin-bottom:20px;background:rgba(201,169,110,0.06);border:.5px solid var(--borderg);border-radius:var(--r);padding:16px 18px"></div>
 
  <div class="sec-h">Productos</div>
 
@@ -441,9 +455,9 @@ td{padding:9px 12px;vertical-align:middle}
  </div>
  <div id="lbPanel">
  <div class="lb-cols">
- <div class="lb-col"><div class="lb-col-hdr"><div class="lb-col-lbl">Proteina</div><div class="lb-col-hint">Elige una</div></div><div class="lb-list-wrap"><div class="lb-list" id="lb-prot"></div></div><div class="lb-scroll-hint">▼ desliza para ver mas</div></div>
- <div class="lb-col"><div class="lb-col-hdr"><div class="lb-col-lbl">Cereal</div><div class="lb-col-hint">Elige uno</div></div><div class="lb-list-wrap"><div class="lb-list" id="lb-cer"></div></div><div class="lb-scroll-hint">▼ desliza para ver mas</div></div>
- <div class="lb-col"><div class="lb-col-hdr"><div class="lb-col-lbl">Verdura</div><div class="lb-col-hint">Elige una</div></div><div class="lb-list-wrap"><div class="lb-list" id="lb-veg"></div></div><div class="lb-scroll-hint">▼ desliza para ver mas</div></div>
+ <div class="lb-col"><div class="lb-col-hdr"><div class="lb-col-lbl">Proteina</div><div class="lb-col-hint">Elige una</div></div><div class="lb-list-wrap"><div class="lb-list" id="lb-prot"></div><div class="lb-fade" id="lbFade-prot">▼</div></div></div>
+ <div class="lb-col"><div class="lb-col-hdr"><div class="lb-col-lbl">Cereal</div><div class="lb-col-hint">Elige uno</div></div><div class="lb-list-wrap"><div class="lb-list" id="lb-cer"></div><div class="lb-fade" id="lbFade-cer">▼</div></div></div>
+ <div class="lb-col"><div class="lb-col-hdr"><div class="lb-col-lbl">Verdura</div><div class="lb-col-hint">Elige una</div></div><div class="lb-list-wrap"><div class="lb-list" id="lb-veg"></div><div class="lb-fade" id="lbFade-veg">▼</div></div></div>
  </div>
  </div>
  <div class="lb-summary">
@@ -552,6 +566,70 @@ td{padding:9px 12px;vertical-align:middle}
 </div>
 
 
+<!-- CATERING POR DIAS -->
+<div id="sec-catdias" style="display:none">
+  <div class="hero">
+    <div class="hero-tag">Desayunos &middot; Comidas &middot; Servicio recurrente</div>
+    <h1 class="hero-h">Catering por Días</h1>
+    <p class="hero-p">Para oficinas, eventos de varios días o servicio recurrente. Elige cuántos días necesitas, si quieres desayuno, comida o ambos, y agrega el equipo y personal que haga falta.</p>
+  </div>
+  <div class="wrap">
+
+    <div class="ct-card">
+      <div class="ct-card-h">¿Cuántos días necesitas el servicio?</div>
+      <input type="number" id="cdDias" min="1" value="1" style="width:110px;background:var(--s2);border:.5px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-size:18px">
+    </div>
+
+    <div class="ct-card">
+      <div class="ct-card-h">¿Qué servicio necesitas?</div>
+      <div class="ct-modes" style="grid-template-columns:1fr 1fr">
+        <div class="ct-mode on" data-tipo="des"><div class="ct-mode-name">Desayuno</div></div>
+        <div class="ct-mode on" data-tipo="com"><div class="ct-mode-name">Comida</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Elige uno o ambos — puedes activar los dos para tener desayuno y comida cada día.</div>
+    </div>
+
+    <div class="ct-card">
+      <div class="ct-card-h">Comensales por servicio</div>
+      <input type="number" id="cdPax" min="1" value="20" style="width:110px;background:var(--s2);border:.5px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-size:18px">
+    </div>
+
+    <div class="ct-card">
+      <div class="ct-card-h">Categoría del menú</div>
+      <div class="ct-modes" id="cdCatModes">
+        <div class="ct-mode on" data-cat="esencial"><div class="ct-mode-name">Esencial</div><div class="ct-mode-price">$490 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">1 proteína &middot; 1 cereal<br>1 verdura &middot; 1 ensalada</div></div>
+        <div class="ct-mode" data-cat="premium"><div class="ct-mode-name">Premium</div><div class="ct-mode-price">$560 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">2 proteínas &middot; 1 cereal<br>2 verduras &middot; 1 ensalada</div></div>
+        <div class="ct-mode" data-cat="lujo"><div class="ct-mode-name">Lujo</div><div class="ct-mode-price">$640 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">2 proteínas &middot; 2 cereales<br>2 verduras &middot; 1 ensalada</div></div>
+        <div class="ct-mode" data-cat="ejecutivo"><div class="ct-mode-name">Ejecutivo</div><div class="ct-mode-price">$720 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">3 proteínas &middot; 2 cereales<br>2 verduras &middot; 2 ensaladas</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">El menú específico de cada día se coordina por WhatsApp una vez confirmado.</div>
+    </div>
+
+    <div class="ct-card">
+      <div class="ct-card-h">Servicios adicionales <span class="ct-elig">por día</span></div>
+      <div id="cdSvcs"></div>
+    </div>
+
+    <div class="ct-total">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px">Total estimado</div>
+        <div class="ct-desglose" id="cdDesglose"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="ct-tot-amt" id="cdTot">$0</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px" id="cdAnticipo"></div>
+      </div>
+    </div>
+
+    <div class="ct-anticipo">
+      <div class="ct-ant-h">Política de pago</div>
+      <div class="ct-ant-p">Se requiere <b>50% de anticipo</b> para confirmar el servicio.<br>El <b>50% restante</b> se paga contra la primera entrega.</div>
+      <button class="btn-wa-full" style="margin-top:14px" onclick="catDiasWA()">Confirmar por WhatsApp</button>
+    </div>
+
+  </div>
+</div>
+
 <!-- SHABBAT PACKS -->
 <div id="sec-shabbat" style="display:none">
  <div class="hero">
@@ -650,6 +728,52 @@ td{padding:9px 12px;vertical-align:middle}
  </div>
 </div>
 
+
+<!-- SHIVA -->
+<div id="sec-shiva" style="display:none">
+  <div class="hero">
+    <h1 class="hero-h">Shivá</h1>
+    <p class="hero-p">Cuando una familia atraviesa la shivá, la comunidad la acompaña llevando alimentos para que no tenga que preocuparse por cocinar. Nosotros preparamos y entregamos con la sensibilidad que este momento requiere.</p>
+  </div>
+  <div class="wrap">
+
+    <div style="background:var(--s2);border:.5px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:20px;font-size:12px;color:var(--muted);line-height:1.9">
+      La shivá son los siete días de duelo que sigue una familia judía después del entierro de un padre, madre, hijo/a, hermano/a o cónyuge. Durante esa semana reciben visitas de consuelo en casa, y es costumbre que familiares y amigos les lleven comida. Si tú lo prefieres, también coordinamos la entrega directo a la casa de la familia en duelo, con tu nombre o un mensaje si así lo deseas.
+    </div>
+
+    <div class="sec-h">¿Qué puedes solicitar?</div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px">
+
+      <div style="background:var(--s1);border:.5px solid var(--border);border-radius:var(--r);padding:16px 18px">
+        <div style="font-size:14px;color:var(--gold);margin-bottom:6px">Seudat Havraá — comida de consuelo</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">La primera comida al volver del cementerio, con los alimentos tradicionales: huevo cocido, lentejas y pan. Se coordina para tenerla lista ese mismo día.</div>
+      </div>
+
+      <div style="background:var(--s1);border:.5px solid var(--border);border-radius:var(--r);padding:16px 18px">
+        <div style="font-size:14px;color:var(--gold);margin-bottom:6px">Charolas diarias para visitas</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">Charolas de quesos, panes, frutos secos y botanas sencillas para recibir a las visitas durante los siete días, sin que la familia tenga que atender la cocina.</div>
+      </div>
+
+      <div style="background:var(--s1);border:.5px solid var(--border);border-radius:var(--r);padding:16px 18px">
+        <div style="font-size:14px;color:var(--gold);margin-bottom:6px">Café y postres para las visitas</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">Estación sencilla de café y algo dulce, para las horas en que hay más visitas en casa.</div>
+      </div>
+
+    </div>
+
+    <div style="background:rgba(201,169,110,0.06);border:.5px solid var(--borderg);border-radius:var(--r);padding:14px 18px;margin-bottom:24px;font-size:12px;color:var(--muted);line-height:1.8">
+      Todos nuestros platillos pueden prepararse conforme a las necesidades kosher de la familia — indícanoslo al coordinar.
+    </div>
+
+    <div class="ct-anticipo">
+      <div class="ct-ant-h">Coordinemos los detalles</div>
+      <div class="ct-ant-p">Cada shivá es distinta — escríbenos y coordinamos contigo el día, la dirección de entrega y lo que la familia necesite. Con gusto te acompañamos en este proceso.</div>
+      <button class="btn-wa-full" style="margin-top:14px" onclick="shivaWA()">Escribir por WhatsApp</button>
+    </div>
+
+  </div>
+</div>
 
 <!-- CURSOS DE COCINA -->
 <div id="sec-cursos" style="display:none">
@@ -1325,6 +1449,80 @@ td{padding:9px 12px;vertical-align:middle}
   </div>
 </div>
 
+<!-- CAFETERIAS DE COLEGIOS -->
+<div id="sec-colegios" style="display:none">
+  <div class="hero">
+    <div class="hero-tag">Desayunos &middot; Comidas &middot; Colaciones</div>
+    <h1 class="hero-h">Cafeterías de Colegios</h1>
+    <p class="hero-p">Operamos el servicio de cafetería de tu institución educativa, con menús balanceados y adecuados para cada nivel. Llena el formulario y armamos una propuesta para tu colegio.</p>
+  </div>
+  <div class="wrap">
+
+    <div class="field"><label>Nombre del colegio <span class="req">*</span></label><input type="text" id="colNombre" placeholder="Nombre de la institución"></div>
+
+    <div class="field">
+      <label>Nivel educativo <span class="req">*</span></label>
+      <select id="colNivel" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">
+        <option value="">-- Selecciona --</option>
+        <option value="Maternal / Preescolar">Maternal / Preescolar</option>
+        <option value="Primaria">Primaria</option>
+        <option value="Secundaria">Secundaria</option>
+        <option value="Preparatoria">Preparatoria</option>
+        <option value="Varios niveles">Varios niveles</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Número aproximado de alumnos <span class="req">*</span></label>
+      <select id="colAlumnos" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">
+        <option value="">-- Selecciona --</option>
+        <option value="Menos de 100">Menos de 100</option>
+        <option value="100-300">100-300</option>
+        <option value="300-600">300-600</option>
+        <option value="600-1000">600-1000</option>
+        <option value="Más de 1000">Más de 1000</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>¿Qué servicio necesitan? <span class="req">*</span></label>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Desayuno" style="accent-color:var(--gold);width:16px;height:16px">Desayuno</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Comida" style="accent-color:var(--gold);width:16px;height:16px">Comida</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Colaciones / snacks" style="accent-color:var(--gold);width:16px;height:16px">Colaciones / snacks</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Venta en cafetería (mostrador)" style="accent-color:var(--gold);width:16px;height:16px">Venta en cafetería (mostrador)</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Días de servicio <span class="req">*</span></label>
+      <select id="colDias" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">
+        <option value="">-- Selecciona --</option>
+        <option value="Lunes a viernes">Lunes a viernes</option>
+        <option value="Días específicos">Días específicos</option>
+      </select>
+    </div>
+
+    <div class="field"><label>Fecha deseada de inicio <span class="req">*</span></label><input type="date" id="colFecha" style="color-scheme:dark"></div>
+    <div class="field"><label>Nombre de contacto <span class="req">*</span></label><input type="text" id="colContacto" placeholder="Tu nombre"></div>
+    <div class="field"><label>Cargo en el colegio <span class="opt">(opcional)</span></label><input type="text" id="colCargo" placeholder="Ej. Directora, Administración"></div>
+    <div class="field"><label>Código postal / ubicación <span class="req">*</span></label><input type="text" id="colCp" placeholder="Ej. 11000" maxlength="5" inputmode="numeric"></div>
+
+    <div class="field"><label>Alergias o requerimientos especiales <span class="opt">(opcional)</span></label><textarea id="colAlergias" rows="2" placeholder="Ej. alumnos con alergias a nueces, opciones vegetarianas, kosher, etc." style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:10px 12px;color:var(--text);font-size:13px;resize:vertical"></textarea></div>
+
+    <div class="field"><label>Comentarios adicionales <span class="opt">(opcional)</span></label><textarea id="colComentarios" rows="3" placeholder="Duración del ciclo escolar, horarios, o cualquier detalle que debamos saber" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:10px 12px;color:var(--text);font-size:13px;resize:vertical"></textarea></div>
+
+    <button class="btn-primary" style="width:100%;display:block;text-align:center;padding:13px 20px;font-size:14px;font-weight:700;border:none;border-radius:8px;cursor:pointer;background:var(--gold);color:#0F0F0F;margin-top:8px" onclick="cotizarColegio()">Solicitar propuesta</button>
+
+    <div class="ct-anticipo" style="margin-top:20px">
+      <div class="ct-ant-h">¿Prefieres platicarlo directamente?</div>
+      <div class="ct-ant-p">Con gusto agendamos una llamada o visita para conocer las necesidades específicas de tu colegio.</div>
+      <button class="btn-wa-full" style="margin-top:14px" onclick="openWA()">Consultar por WhatsApp</button>
+    </div>
+
+  </div>
+</div>
+
 <div class="sticky-bar" id="stickyBar">
  <div>
  <div style="font-size:11px;color:var(--muted)">Total sin envío</div>
@@ -1805,9 +2003,11 @@ const LB_VEG_K = ['Calabacitas salteadas','Champiñones','Elote dulce con manteq
 const SVCS = [
  {n:'Meseros',p:2000,u:'por día',k:'m'},
  {n:'Galopinas',p:1400,u:'por día',k:'g'},
+ {n:'Mesas',p:120,u:'c/u por día',k:'me'},
  {n:'Sillas',p:15,u:'c/u por día',k:'si'},
  {n:'Tablones',p:80,u:'c/u por día',k:'t'},
  {n:'Vajilla (platos)',p:8,u:'c/u por día',k:'v'},
+ {n:'Cristalería (copas)',p:12,u:'c/u por día',k:'cr'},
  {n:'Vasos',p:5,u:'c/u por día',k:'va'},
  {n:'Cubiertos',p:5,u:'c/u por día',k:'cu'},
  {n:'Jarras',p:25,u:'c/u por día',k:'j'},
@@ -1857,6 +2057,13 @@ var ctEnvio = 0, ctEnvioLabel = '', ctEnvioTimer = null;
 var selPay = null, saveDataOn = false, saveCardOn = false;
 var activeCoupon = null;
 const COUPON_MIN = 1000;
+
+// LEALTAD FROZEN PACKS
+const LOYALTY_EVERY = 5;
+const LOYALTY_PCT = 0.10;
+var loyaltyCoupon = null;
+var appliedLoyaltyCode = null;
+function isFrozenPackId(id) { return typeof id === 'string' && id.charAt(0) === 'p' && id.indexOf('shb') !== 0; }
 
 // ============================================================
 // SHABBAT PACKS
@@ -2061,11 +2268,12 @@ function goSec(sec) {
  document.querySelectorAll('.nav-tab').forEach(function(t) {
  t.classList.toggle('on', t.dataset.sec === sec);
  });
- ['home','vacuum','lunch','catering','shabbat','cursos','grazing','semilla','membresia','factura','eventos'].forEach(function(s) {
+ ['home','vacuum','lunch','catering','catdias','shabbat','shiva','cursos','grazing','semilla','membresia','factura','eventos','colegios'].forEach(function(s) {
  var el = document.getElementById('sec-' + s);
  if (el) el.style.display = s === sec ? 'block' : 'none';
  });
  if (sec === 'catering') initCatering();
+ if (sec === 'catdias') initCatDias();
  if (sec === 'shabbat') initShabbat();
   if (sec === 'cursos') initCursos();
   if (sec === 'grazing') initGrazing();
@@ -2161,6 +2369,19 @@ function buildLB(prots, cers, vegs) {
  mkList(prots, 'lb-prot');
  mkList(cers, 'lb-cer');
  mkList(vegs, 'lb-veg');
+
+ ['prot','cer','veg'].forEach(function(key) {
+   var listEl = document.getElementById('lb-' + key);
+   var fadeEl = document.getElementById('lbFade-' + key);
+   if (!listEl || !fadeEl) return;
+   function updateLBFade() {
+     var atBottom = listEl.scrollTop + listEl.clientHeight >= listEl.scrollHeight - 4;
+     var noScroll = listEl.scrollHeight <= listEl.clientHeight + 4;
+     fadeEl.classList.toggle('hide', atBottom || noScroll);
+   }
+   listEl.addEventListener('scroll', updateLBFade);
+   setTimeout(updateLBFade, 200);
+ });
 }
 
 function checkLBReady() {
@@ -2429,7 +2650,7 @@ function buildSvcs() {
  '<div><div class="svc-name">' + s.n + '</div><div class="svc-sub">' + fmt(s.p) + ' ' + s.u + '</div></div>' +
  '<div class="ctr">' +
  '<button class="ctr-btn" data-k="' + s.k + '" data-d="-1">−</button>' +
- '<span class="ctr-val" id="sv-' + s.k + '">0</span>' +
+ '<input class="ctr-input" id="sv-' + s.k + '" type="text" inputmode="numeric" pattern="[0-9]*" value="0">' +
  '<button class="ctr-btn" data-k="' + s.k + '" data-d="1">+</button>' +
  '<span class="ctr-sub" id="sp-' + s.k + '">$0</span>' +
  '</div>';
@@ -2438,11 +2659,28 @@ function buildSvcs() {
  var k = btn.dataset.k;
  var sv = SVCS.find(function(x) { return x.k === k; });
  sqty[k] = Math.max(0, sqty[k] + parseInt(btn.dataset.d));
- document.getElementById('sv-' + k).textContent = sqty[k];
+ document.getElementById('sv-' + k).value = sqty[k];
  document.getElementById('sp-' + k).textContent = fmt(sqty[k] * sv.p);
  ctRecalc();
  });
  });
+ var input = div.querySelector('.ctr-input');
+ input.addEventListener('input', function() {
+ var k = s.k;
+ var digits = input.value.replace(/\D/g,'');
+ if (digits !== input.value) input.value = digits;
+ var val = Math.max(0, parseInt(digits) || 0);
+ sqty[k] = val;
+ document.getElementById('sp-' + k).textContent = fmt(val * s.p);
+ ctRecalc();
+ });
+ input.addEventListener('keypress', function(e) {
+ if (e.key.length === 1 && !/[0-9]/.test(e.key)) e.preventDefault();
+ });
+ input.addEventListener('blur', function() {
+ input.value = sqty[s.k];
+ });
+ input.addEventListener('focus', function() { input.select(); });
  el.appendChild(div);
  });
 }
@@ -2499,7 +2737,8 @@ function renderCart() {
  var items = Object.entries(cart);
  var sub = items.reduce(function(s,kv){return s+kv[1].price*kv[1].count;}, 0);
  var disc = getCouponDiscount(sub);
- var total = sub - disc;
+ var loyaltyDisc = getLoyaltyDiscount(items);
+ var total = sub - disc - loyaltyDisc;
  var count = items.reduce(function(s,kv){return s+kv[1].count;}, 0);
 
  document.getElementById('cartCount').textContent = count;
@@ -2509,8 +2748,9 @@ function renderCart() {
  document.getElementById('stickyBar').classList.toggle('on', count > 0);
 
  var discRow = document.getElementById('discRow');
- discRow.style.display = disc > 0 ? 'flex' : 'none';
- if (disc > 0) document.getElementById('cartDisc').textContent = '-' + fmt(disc);
+ var totalDisc = disc + loyaltyDisc;
+ discRow.style.display = totalDisc > 0 ? 'flex' : 'none';
+ if (totalDisc > 0) document.getElementById('cartDisc').textContent = '-' + fmt(totalDisc);
 
  var cBar = document.getElementById('couponBar');
  if (activeCoupon && Date.now() < activeCoupon.expiry) {
@@ -2585,7 +2825,9 @@ function openCheckout() {
  if (!items.length) { showToast('Agrega productos al carrito primero'); return; }
  var sub = items.reduce(function(s,kv){return s+kv[1].price*kv[1].count;},0);
  var disc = getCouponDiscount(sub);
- var total = sub - disc;
+ var loyaltyDisc = getLoyaltyDiscount(items);
+ appliedLoyaltyCode = loyaltyDisc > 0 && loyaltyCoupon ? loyaltyCoupon.code : null;
+ var total = sub - disc - loyaltyDisc;
  CHECKOUT_BASE_TOTAL = total;
  TIP_PERCENT = 0;
  document.getElementById('modalItems').innerHTML = items.map(function(kv) {
@@ -2758,7 +3000,8 @@ function submitOrder() {
  if (selPay === 'card' || selPay === 'apple') {
  document.getElementById('btnPay').disabled = true;
  document.getElementById('btnPay').textContent = 'Conectando con Stripe...';
- saveData(false);
+ saveData(false, true);
+ consumeLoyaltyCoupon();
  var items = Object.values(cart).map(function(v) { return { name: v.name, price: v.price, qty: v.count }; });
  if (TIP_PERCENT > 0) {
  var tipAmt = Math.round(CHECKOUT_BASE_TOTAL * TIP_PERCENT / 100);
@@ -2788,7 +3031,9 @@ function submitOrder() {
  });
  return;
  }
- saveData(true);
+ saveData(true, true);
+ consumeLoyaltyCoupon();
+ checkLoyalty();
  var names = {card:'Tarjeta de debito/credito', apple:'Apple Pay', transfer:'Transferencia SPEI'};
  document.getElementById('step2').style.display = 'none';
  var msg = '';
@@ -2807,10 +3052,22 @@ function submitOrder() {
   buildLBDatePicker();
 }
 
-function saveData(withCard) {
+function saveData(withCard, isFinal) {
  if (!saveDataOn) return;
  var data = {nombre:getF('fNombre'),tel:getF('fTel'),email:getF('fEmail'),bday:getF('fBday'),calle:getF('fCalle'),cp:getF('fCP'),colonia:getF('fColonia'),municipio:getF('fMun'),estado:getF('fEdo'),ref:getF('fRef'),ts:new Date().toISOString()};
- try { localStorage.setItem(STORE, JSON.stringify(data)); } catch(e) {}
+ try {
+ var prevRaw = localStorage.getItem(STORE);
+ var prev = prevRaw ? JSON.parse(prevRaw) : {};
+ data.frozenCount = prev.frozenCount || 0;
+ if (isFinal) {
+ var hasFrozen = Object.keys(cart).some(function(id) { return isFrozenPackId(id); });
+ if (hasFrozen) {
+ data.frozenCount = (prev.frozenCount || 0) + 1;
+ if (data.frozenCount % LOYALTY_EVERY === 0) generateLoyaltyCoupon(data.frozenCount);
+ }
+ }
+ localStorage.setItem(STORE, JSON.stringify(data));
+ } catch(e) {}
  try {
  var db = JSON.parse(localStorage.getItem(DB) || '[]');
  var total = CHECKOUT_BASE_TOTAL + Math.round(CHECKOUT_BASE_TOTAL * TIP_PERCENT / 100);
@@ -2940,6 +3197,67 @@ function showBdayBanner(nombre, coupon) {
  document.getElementById('bdayCode').textContent = coupon.code;
  document.getElementById('bdayExp').textContent = 'Valido hasta el '+coupon.expiryStr;
  document.getElementById('bdayBanner').classList.add('on');
+}
+
+// ============================================================
+// LEALTAD FROZEN PACKS
+// ============================================================
+function generateLoyaltyCoupon(frozenCount) {
+ var exp = new Date(); exp.setMonth(exp.getMonth()+2);
+ var coupon = {code:'FIEL' + Math.round(LOYALTY_PCT*100) + '-' + frozenCount, pct:LOYALTY_PCT, milestone:frozenCount, expiry:exp.getTime(), expiryStr:exp.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}), used:false};
+ localStorage.setItem('pyp_loyalty_coupon', JSON.stringify(coupon));
+ loyaltyCoupon = coupon;
+}
+
+function checkLoyalty() {
+ try {
+ var d = JSON.parse(localStorage.getItem(STORE)||'{}');
+ var count = d.frozenCount || 0;
+ var stored = JSON.parse(localStorage.getItem('pyp_loyalty_coupon')||'null');
+ if (stored && !stored.used && stored.expiry > Date.now()) loyaltyCoupon = stored;
+ renderLoyaltyWidget(count);
+ } catch(e) {}
+}
+
+function renderLoyaltyWidget(count) {
+ var el = document.getElementById('loyaltyWidget');
+ if (!el) return;
+ var enThisRound = count % LOYALTY_EVERY;
+ var faltan = LOYALTY_EVERY - enThisRound;
+ var html = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:18px">🎁</span><span style="font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.03em">Tarjeta de Lealtad</span></div>';
+ if (loyaltyCoupon) {
+ html += '<div style="font-size:12px;color:var(--text);margin-bottom:10px">¡Descuento desbloqueado! Usa el código <b style="color:var(--gold)">' + loyaltyCoupon.code + '</b> para obtener <b style="color:var(--gold)">' + Math.round(loyaltyCoupon.pct*100) + '% de descuento</b> en tus Frozen Packs de este pedido.</div>';
+ html += '<div style="font-size:11px;color:var(--muted)">Valido hasta el ' + loyaltyCoupon.expiryStr + '.</div>';
+ } else {
+ html += '<div style="display:flex;gap:5px;margin-bottom:10px">';
+ for (var i = 1; i <= LOYALTY_EVERY; i++) {
+ var filled = i <= enThisRound;
+ html += '<div style="flex:1;height:6px;border-radius:3px;background:' + (filled ? 'var(--gold)' : 'var(--s2)') + '"></div>';
+ }
+ html += '</div>';
+ html += '<div style="font-size:12px;color:var(--muted)">Llevas <b style="color:var(--text)">' + enThisRound + ' de ' + LOYALTY_EVERY + '</b> pedidos de Frozen Packs. Te ' + (faltan === 1 ? 'falta 1 pedido más' : 'faltan ' + faltan + ' pedidos más') + ' para obtener <b style="color:var(--gold)">' + Math.round(LOYALTY_PCT*100) + '% de descuento</b> en tu siguiente pedido.</div>';
+ if (count === 0) html += '<div style="font-size:11px;color:var(--muted);margin-top:6px">Activa "Guardar mis datos" al finalizar tu compra para que llevemos la cuenta.</div>';
+ }
+ el.innerHTML = html;
+}
+
+function getLoyaltyDiscount(cartItems) {
+ if (!loyaltyCoupon || Date.now() > loyaltyCoupon.expiry) { loyaltyCoupon = null; return 0; }
+ var frozenSub = cartItems.reduce(function(s, kv) { return isFrozenPackId(kv[0]) ? s + kv[1].price*kv[1].count : s; }, 0);
+ return Math.round(frozenSub * loyaltyCoupon.pct);
+}
+
+function consumeLoyaltyCoupon() {
+ if (!appliedLoyaltyCode) return;
+ try {
+ var stored = JSON.parse(localStorage.getItem('pyp_loyalty_coupon')||'null');
+ if (stored && stored.code === appliedLoyaltyCode) {
+ stored.used = true;
+ localStorage.setItem('pyp_loyalty_coupon', JSON.stringify(stored));
+ if (loyaltyCoupon && loyaltyCoupon.code === appliedLoyaltyCode) loyaltyCoupon = null;
+ }
+ } catch(e) {}
+ appliedLoyaltyCode = null;
 }
 
 // ============================================================
@@ -3608,6 +3926,42 @@ function cotizarEvento() {
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
 }
 
+// ============================================================
+// CAFETERIAS DE COLEGIOS
+// ============================================================
+function cotizarColegio() {
+  var nombre = document.getElementById('colNombre').value.trim();
+  var nivel = document.getElementById('colNivel').value;
+  var alumnos = document.getElementById('colAlumnos').value;
+  var dias = document.getElementById('colDias').value;
+  var fecha = document.getElementById('colFecha').value;
+  var contacto = document.getElementById('colContacto').value.trim();
+  var cargo = document.getElementById('colCargo').value.trim();
+  var cp = document.getElementById('colCp').value.trim();
+  var alergias = document.getElementById('colAlergias').value.trim();
+  var comentarios = document.getElementById('colComentarios').value.trim();
+  var svcs = Array.prototype.slice.call(document.querySelectorAll('.colSvc:checked')).map(function(el) { return el.value; });
+
+  if (!nombre || !nivel || !alumnos || svcs.length === 0 || !dias || !fecha || !contacto || !cp) {
+    alert('Por favor completa los campos obligatorios (nombre del colegio, nivel, número de alumnos, servicio, días, fecha, contacto y código postal).');
+    return;
+  }
+
+  var msg = 'Hola, quiero solicitar una propuesta para la cafetería de mi colegio.\n\n' +
+    'Colegio: ' + nombre + '\n' +
+    'Nivel educativo: ' + nivel + '\n' +
+    'Número de alumnos: ' + alumnos + '\n' +
+    'Servicio: ' + svcs.join(', ') + '\n' +
+    'Días de servicio: ' + dias + '\n' +
+    'Fecha deseada de inicio: ' + fecha + '\n' +
+    'Contacto: ' + contacto + (cargo ? (' (' + cargo + ')') : '') + '\n' +
+    'Código postal / ubicación: ' + cp + '\n' +
+    (alergias ? ('Alergias / requerimientos especiales: ' + alergias + '\n') : '') +
+    (comentarios ? ('Comentarios: ' + comentarios + '\n') : '') +
+    '\nPor favor envíenme una propuesta.';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
+}
+
 
 
 function clearCart() {
@@ -3672,7 +4026,145 @@ function toggleCalentar() {
   arrow.style.transform = open ? '' : 'rotate(180deg)';
 }
 
+function toggleDuracion() {
+  var body = document.getElementById('duracionBody');
+  var arrow = document.getElementById('duracionArrow');
+  var open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  arrow.style.transform = open ? '' : 'rotate(180deg)';
+}
+
 function openWA() { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, necesito ayuda con mi pedido en Punto & Pausa.')); }
+
+function shivaWA() { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quisiera coordinar alimentos para una shivá. Cuando puedan, me indican los detalles para organizarlo. Gracias.')); }
+
+// ============================================================
+// CATERING POR DIAS
+// ============================================================
+var cdTipos = {des:true, com:true};
+var cdCat = 'esencial';
+var cdSqty = {};
+SVCS.forEach(function(s) { cdSqty[s.k] = 0; });
+
+function initCatDias() {
+  var built = document.getElementById('cdSvcs').dataset.built;
+  document.querySelectorAll('[data-tipo]').forEach(function(el) {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
+    el.addEventListener('click', function() {
+      var t = el.dataset.tipo;
+      cdTipos[t] = !cdTipos[t];
+      el.classList.toggle('on', cdTipos[t]);
+      cdRecalc();
+    });
+  });
+  document.querySelectorAll('#cdCatModes [data-cat]').forEach(function(el) {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
+    el.addEventListener('click', function() {
+      cdCat = el.dataset.cat;
+      document.querySelectorAll('#cdCatModes [data-cat]').forEach(function(o) { o.classList.remove('on'); });
+      el.classList.add('on');
+      cdRecalc();
+    });
+  });
+  document.getElementById('cdDias').addEventListener('input', cdRecalc);
+  document.getElementById('cdPax').addEventListener('input', cdRecalc);
+  if (!built) {
+    buildCdSvcs();
+    document.getElementById('cdSvcs').dataset.built = '1';
+  }
+  cdRecalc();
+}
+
+function buildCdSvcs() {
+  var el = document.getElementById('cdSvcs');
+  el.innerHTML = '';
+  SVCS.forEach(function(s) {
+    var div = document.createElement('div');
+    div.className = 'svc-row';
+    div.innerHTML =
+      '<div><div class="svc-name">' + s.n + '</div><div class="svc-sub">' + fmt(s.p) + ' ' + s.u + '</div></div>' +
+      '<div class="ctr">' +
+      '<button class="ctr-btn" data-k="' + s.k + '" data-d="-1">−</button>' +
+      '<input class="ctr-input" id="cdsv-' + s.k + '" type="text" inputmode="numeric" pattern="[0-9]*" value="0">' +
+      '<button class="ctr-btn" data-k="' + s.k + '" data-d="1">+</button>' +
+      '<span class="ctr-sub" id="cdsp-' + s.k + '">$0</span>' +
+      '</div>';
+    div.querySelectorAll('.ctr-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var k = btn.dataset.k;
+        cdSqty[k] = Math.max(0, cdSqty[k] + parseInt(btn.dataset.d));
+        document.getElementById('cdsv-' + k).value = cdSqty[k];
+        cdRecalc();
+      });
+    });
+    var input = div.querySelector('.ctr-input');
+    input.addEventListener('input', function() {
+      var digits = input.value.replace(/\D/g,'');
+      if (digits !== input.value) input.value = digits;
+      cdSqty[s.k] = Math.max(0, parseInt(digits) || 0);
+      cdRecalc();
+    });
+    input.addEventListener('keypress', function(e) {
+      if (e.key.length === 1 && !/[0-9]/.test(e.key)) e.preventDefault();
+    });
+    input.addEventListener('blur', function() { input.value = cdSqty[s.k]; });
+    input.addEventListener('focus', function() { input.select(); });
+    el.appendChild(div);
+  });
+}
+
+function cdRecalc() {
+  var dias = Math.max(1, parseInt(document.getElementById('cdDias').value) || 1);
+  var pax = Math.max(1, parseInt(document.getElementById('cdPax').value) || 1);
+  var comidas = (cdTipos.des ? 1 : 0) + (cdTipos.com ? 1 : 0);
+  var precioP = CT_CATS[cdCat].precio;
+  var costoAlimentos = precioP * pax * comidas * dias;
+
+  var costoSvcs = 0;
+  var dh = '';
+  SVCS.forEach(function(s) {
+    var sub = s.p * cdSqty[s.k] * dias;
+    document.getElementById('cdsp-' + s.k).textContent = fmt(sub);
+    costoSvcs += sub;
+  });
+
+  var total = costoAlimentos + costoSvcs;
+  var etiquetaComida = comidas === 2 ? 'Desayuno + Comida' : (cdTipos.des ? 'Desayuno' : cdTipos.com ? 'Comida' : 'Sin servicio elegido');
+
+  dh += '<div class="ct-desglose-row"><span>Alimentos (' + etiquetaComida + ', ' + pax + ' pax &times; ' + dias + ' día' + (dias > 1 ? 's' : '') + ')</span><span>' + fmt(costoAlimentos) + '</span></div>';
+  if (costoSvcs > 0) dh += '<div class="ct-desglose-row"><span>Servicios adicionales</span><span>' + fmt(costoSvcs) + '</span></div>';
+  document.getElementById('cdDesglose').innerHTML = dh;
+  document.getElementById('cdTot').textContent = fmt(total);
+  document.getElementById('cdAnticipo').textContent = 'Anticipo: ' + fmt(Math.round(total * 0.5));
+}
+
+function catDiasWA() {
+  var dias = Math.max(1, parseInt(document.getElementById('cdDias').value) || 1);
+  var pax = Math.max(1, parseInt(document.getElementById('cdPax').value) || 1);
+  var comidas = (cdTipos.des ? 1 : 0) + (cdTipos.com ? 1 : 0);
+  if (comidas === 0) { alert('Elige al menos Desayuno o Comida.'); return; }
+  var etiquetaComida = comidas === 2 ? 'Desayuno y Comida' : (cdTipos.des ? 'Desayuno' : 'Comida');
+  var total = document.getElementById('cdTot').textContent;
+
+  var msg = 'Hola, quiero contratar Catering por Días.\n\n' +
+    'Días: ' + dias + '\n' +
+    'Servicio: ' + etiquetaComida + '\n' +
+    'Comensales por servicio: ' + pax + '\n' +
+    'Categoría: ' + cdCat.charAt(0).toUpperCase() + cdCat.slice(1) + '\n\n';
+
+  var usados = SVCS.filter(function(s) { return cdSqty[s.k] > 0; });
+  if (usados.length) {
+    msg += 'Servicios adicionales:\n';
+    usados.forEach(function(s) { msg += '- ' + s.n + ' x' + cdSqty[s.k] + '\n'; });
+    msg += '\n';
+  }
+
+  msg += 'Total estimado: ' + total + '\n\n' +
+    'Por favor indíquenme cómo confirmar y coordinar las fechas.';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
+}
 
 // ============================================================
 // INSTALAR COMO APP (Crear acceso directo)
@@ -3836,6 +4328,7 @@ try {
   buildTable();
   buildLB(LB_PROT, LB_CER, LB_VEG);
   checkBirthday();
+  checkLoyalty();
   renderCart();
 } catch(e) {
   console.warn('Init error:', e.message);
