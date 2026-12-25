@@ -17,6 +17,19 @@ exports.handler = async function (event) {
     const customerName = body.customerName || '';
     const customerPhone = body.customerPhone || '';
     const orderNote = body.orderNote || '';
+    const customerEmail = body.customerEmail || '';
+    const address = body.address || '';
+
+    // Número de confirmación: lo genera la página; si viene mal o vacío, lo generamos aquí.
+    let orderRef = String(body.orderRef || '');
+    if (!/^PP-[0-9]{6}-[A-Z0-9]{4}$/.test(orderRef)) {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      let r = '';
+      for (let i = 0; i < 4; i++) r += abc[Math.floor(Math.random() * abc.length)];
+      orderRef = 'PP-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + r;
+    }
 
     if (!Array.isArray(items) || items.length === 0) {
       return { statusCode: 400, body: JSON.stringify({ error: 'El carrito está vacío.' }) };
@@ -39,12 +52,21 @@ exports.handler = async function (event) {
       mode: 'payment',
       payment_method_types: ['card'],
       line_items: line_items,
-      success_url: siteUrl + '/?pago=exito',
+      success_url: siteUrl + '/?pago=exito&ref=' + orderRef,
+      client_reference_id: orderRef,
+      customer_email: customerEmail || undefined,
       cancel_url: siteUrl + '/?pago=cancelado',
       metadata: {
+        orderRef: orderRef,
         customerName: customerName,
         customerPhone: customerPhone,
-        orderNote: orderNote,
+        customerEmail: customerEmail,
+        address: address.slice(0, 450),
+        orderNote: orderNote.slice(0, 450),
+      },
+      payment_intent_data: {
+        description: 'Pedido ' + orderRef,
+        metadata: { orderRef: orderRef },
       },
     });
 

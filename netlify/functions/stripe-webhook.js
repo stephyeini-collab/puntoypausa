@@ -25,13 +25,24 @@ exports.handler = async function (event) {
       case 'checkout.session.completed': {
         const session = stripeEvent.data.object;
         if (session.mode === 'payment') {
-          const name = session.metadata && session.metadata.customerName ? session.metadata.customerName : 'Cliente';
+          const m = session.metadata || {};
+          const name = m.customerName || 'Cliente';
           const amount = (session.amount_total / 100).toLocaleString('es-MX');
+          let itemsText = '';
+          try {
+            const li = await stripe.checkout.sessions.listLineItems(session.id, { limit: 50 });
+            itemsText = li.data.map(function (it) { return '- ' + it.description + ' x' + it.quantity; }).join('\n');
+          } catch (e) { console.error('No se pudieron leer los productos:', e.message); }
           await notifyStephany(
-            '✅ Nuevo pedido pagado\n\n' +
+            'Nuevo pedido pagado\n' +
+            'No. de confirmacion: ' + (m.orderRef || session.client_reference_id || 'sin numero') + '\n\n' +
             'Cliente: ' + name + '\n' +
-            'Monto: $' + amount + ' MXN\n\n' +
-            'Revisa el correo de confirmación de Stripe para el detalle completo.'
+            'Tel: ' + (m.customerPhone || '') + '\n' +
+            'Email: ' + (m.customerEmail || (session.customer_details && session.customer_details.email) || '') + '\n' +
+            'Entrega: ' + (m.address || '') + '\n' +
+            (m.orderNote ? 'Referencias: ' + m.orderNote + '\n' : '') +
+            '\nProductos:\n' + itemsText + '\n\n' +
+            'Monto: $' + amount + ' MXN'
           );
         } else if (session.mode === 'subscription') {
           const name = session.metadata && session.metadata.customerName ? session.metadata.customerName : 'Cliente';
