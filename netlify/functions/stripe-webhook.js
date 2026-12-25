@@ -1,0 +1,102 @@
+// Stripe llama a esta función automáticamente cada vez que pasa algo importante:
+// un pago se completa, una membresía se activa, o un cobro recurrente es rechazado.
+// Aquí decidimos qué mensaje de WhatsApp mandarle a Stephany en cada caso.
+
+const Stripe = require('stripe');
+const { notifyStephany } = require('./lib/notify');
+
+exports.handler = async function (event) {
+  const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
+  const sig = event.headers['stripe-signature'];
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+  let stripeEvent;
+  try {
+    stripeEvent = stripe.webhooks.constructEvent(event.body, sig, webhookSecret);
+  } catch (err) {
+    console.error('Firma de webhook inválida:', err.message);
+    return { statusCode: 400, body: 'Webhook signature verification failed' };
+  }
+
+  try {
+    switch (stripeEvent.type) {
+
+      // Pago único completado (Frozen Packs, Lunch Box, Catering, etc.)
+      case 'checkout.session.completed': {
+        const session = stripeEvent.data.object;
+        if (session.mode === 'payment') {
+          const name = session.metadata && session.metadata.customerName ? session.metadata.customerName : 'Cliente';
+          const amount = (session.amount_total / 100).toLocaleString('es-MX');
+          await notifyStephany(
+            '✅ Nuevo pedido pagado\n\n' +
+            'Cliente: ' + name + '\n' +
+            'Monto: $' + amount + ' MXN\n\n' +
+            'Revisa el correo de confirmación de Stripe para el detalle completo.'
+          );
+        } else if (session.mode === 'subscription') {
+          const name = session.metadata && session.metadata.customerName ? session.metadata.customerName : 'Cliente';
+          const freq = session.metadata && session.metadata.freq ? session.metadata.freq : '';
+          await notifyStephany(
+            '🎉 Nueva membresía activada\n\n' +
+            'Cliente: ' + name + '\n' +
+            'Frecuencia: ' + freq + '\n\n' +
+            'El cobro automático ya quedó configurado.'
+          );
+        }
+        break;
+      }
+
+      // Cobro recurrente de membresía exitoso (renovación normal cada martes)
+      case 'invoice.paid': {
+        const invoice = stripeEvent.data.object;
+        if (invoice.billing_reason === 'subscription_cycle') {
+          const amount = (invoice.amount_paid / 100).toLocaleString('es-MX');
+          const custEmail = invoice.customer_email || '';
+          await notifyStephany(
+            '💳 Cobro de membresía exitoso\n\n' +
+            'Cliente: ' + custEmail + '\n' +
+            'Monto: $' + amount + ' MXN\n\n' +
+            'Entrega programada como siempre.'
+          );
+        }
+        break;
+      }
+
+      // ⚠️ EL CASO QUE PEDISTE: el cobro de membresía fue rechazado
+      case 'invoice.payment_failed': {
+        const invoice = stripeEvent.data.object;
+        const custEmail = invoice.customer_email || 'Cliente sin correo registrado';
+        const amount = (invoice.amount_due / 100).toLocaleString('es-MX');
+        await notifyStephany(
+          '⚠️ PAGO DE MEMBRESÍA RECHAZADO\n\n' +
+          'Cliente: ' + custEmail + '\n' +
+          'Monto: $' + amount + ' MXN\n\n' +
+          'El cliente necesita actualizar su método de pago. No se debe entregar el pedido de esta semana hasta confirmar el pago.\n\n' +
+          'Dale seguimiento por WhatsApp para ayudarle a actualizar su tarjeta.'
+        );
+        break;
+      }
+
+      // La suscripción se canceló (por falta de pago repetida, o porque el cliente canceló)
+      case 'customer.subscription.deleted': {
+        const sub = stripeEvent.data.object;
+        const name = sub.metadata && sub.metadata.customerName ? sub.metadata.customerName : 'Cliente';
+        await notifyStephany(
+          '🔴 Membresía cancelada\n\n' +
+          'Cliente: ' + name + '\n\n' +
+          'Ya no se le hará ningún cobro adicional.'
+        );
+        break;
+      }
+
+      default:
+        // Otros eventos de Stripe que no nos interesan, los ignoramos.
+        break;
+    }
+
+    return { statusCode: 200, body: JSON.stringify({ received: true }) };
+  } catch (err) {
+    console.error('Error procesando el webhook:', err);
+    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
+  }
+};
