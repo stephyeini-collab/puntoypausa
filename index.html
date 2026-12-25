@@ -1555,7 +1555,7 @@ td{padding:9px 12px;vertical-align:middle}
  <div class="fg-title"> Dirección de entrega</div>
  <div class="field"><label>Calle <span class="req">*</span></label><input type="text" id="fCalle" placeholder="Nombre de la calle"></div>
  <div class="field-row">
- <div class="field"><label>No. exterior <span class="req">*</span></label><input type="text" id="fNumExt" placeholder="Ej. 125"></div>
+ <div class="field"><label>No. exterior <span class="opt">(si aplica)</span></label><input type="text" id="fNumExt" placeholder="Ej. 125 (vacío si no tiene)"></div>
  <div class="field"><label>No. interior <span class="opt">(si aplica)</span></label><input type="text" id="fNumInt" placeholder="Ej. 4B"></div>
  </div>
  <div class="field">
@@ -2939,7 +2939,6 @@ function goStep2() {
  {id:'fTel',msg:'Escribe tu número de celular'},
  {id:'fEmail',msg:'Escribe tu correo electrónico'},
  {id:'fCalle',msg:'Escribe tu calle'},
- {id:'fNumExt',msg:'Escribe tu número exterior'},
  {id:'fCP',msg:'Escribe tu Código Postal'},
  {id:'fColonia',msg:'Elige tu colonia'},
  ];
@@ -3134,7 +3133,7 @@ function successWA() {
  msg+='Nombre: '+getF('fNombre')+'\nTel: '+getF('fTel')+'\nEmail: '+getF('fEmail')+'\n';
 
 
- msg+='Dirección: '+getF('fCalle')+' No. ext. '+getF('fNumExt')+(getF('fNumInt')?', No. int. '+getF('fNumInt'):'')+', Col. '+getF('fColonia')+', CP '+getF('fCP')+', '+getF('fMun')+', '+getF('fEdo');
+ msg+='Dirección: '+getF('fCalle')+(getF('fNumExt')?' No. ext. '+getF('fNumExt'):'')+(getF('fNumInt')?', No. int. '+getF('fNumInt'):'')+', Col. '+getF('fColonia')+', CP '+getF('fCP')+', '+getF('fMun')+', '+getF('fEdo');
  var ref=getF('fRef'); if(ref) msg+='\nReferencias: '+ref;
  msg+='\nPago: '+(selPay==='card'?'Tarjeta':selPay==='apple'?'Apple Pay':'Transferencia SPEI');
  if(selPay==='transfer') msg+='\n*Adjunto comprobante de transferencia*';
