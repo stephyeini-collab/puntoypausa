@@ -48,6 +48,10 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .nav-fade-left.show{opacity:1}
 .nav::-webkit-scrollbar{display:none}
 .nav-tab{padding:12px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;transition:all .2s}
+
+.cat-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px 4px;max-width:760px;margin:0 auto}
+.cat-chip{padding:9px 16px;font-size:12px;letter-spacing:.04em;color:var(--muted);background:var(--s2);border:.5px solid var(--border);border-radius:999px;cursor:pointer;transition:all .2s;font-family:inherit}
+.cat-chip.on{color:var(--bg);background:var(--gold);border-color:var(--gold);font-weight:600}
 .nav-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
 
 /* HERO */
@@ -111,8 +115,10 @@ td{padding:9px 12px;vertical-align:middle}
 
 /* CATERING */
 .ct-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.ct-mode{background:var(--s2);border:.5px solid var(--border);border-radius:var(--r);padding:18px 14px;cursor:pointer;text-align:center;transition:all .2s}
+.ct-mode{background:var(--s2);border:.5px solid var(--border);border-radius:var(--r);padding:18px 14px;cursor:pointer;text-align:center;transition:all .2s;position:relative}
 .ct-mode.on{border-color:var(--gold);background:rgba(201,169,110,0.08)}
+.ct-mode-chk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:transparent;background:transparent;transition:all .15s}
+.ct-mode.on .ct-mode-chk{border-color:var(--gold);background:var(--gold);color:#0F0F0F}
 .ct-mode-ico{font-size:28px;margin-bottom:8px}
 .ct-mode-name{font-size:14px;color:var(--text);font-weight:600;margin-bottom:4px}
 .ct-mode-price{font-family:var(--serif);font-size:20px;color:var(--gold);margin:6px 0}
@@ -329,13 +335,7 @@ td{padding:9px 12px;vertical-align:middle}
  <button class="nav-tab" data-sec="vacuum">Frozen Packs</button>
  <button class="nav-tab" data-sec="lunch">Lunch Box</button>
  <button class="nav-tab" data-sec="catering">Catering</button>
- <button class="nav-tab" data-sec="catdias">Catering por Días</button>
-  <button class="nav-tab" data-sec="eventos">Eventos Corporativos</button>
-  <button class="nav-tab" data-sec="colegios">Cafeterías de Colegios</button>
- <button class="nav-tab" data-sec="shabbat">Shabbat Packs</button>
- <button class="nav-tab" data-sec="shiva">Shivá</button>
   <button class="nav-tab" data-sec="cursos">Cursos</button>
-  <button class="nav-tab" data-sec="grazing">Tables &amp; Boards</button>
   <button class="nav-tab" data-sec="semilla">Querida Semilla</button>
   <button class="nav-tab" data-sec="membresia">Membresía</button>
   <button class="nav-tab" data-sec="factura">Facturación</button>
@@ -481,6 +481,7 @@ td{padding:9px 12px;vertical-align:middle}
 
 <!-- CATERING -->
 <div id="sec-catering" style="display:none">
+<div class="cat-pick" data-catpick><button type="button" class="cat-chip" data-go="catering" onclick="goSec('catering')">Evento</button><button type="button" class="cat-chip" data-go="catdias" onclick="goSec('catdias')">Por días</button><button type="button" class="cat-chip" data-go="shabbat" onclick="goSec('shabbat')">Shabbat</button><button type="button" class="cat-chip" data-go="shiva" onclick="goSec('shiva')">Shivá / Duelos</button><button type="button" class="cat-chip" data-go="grazing" onclick="goSec('grazing')">Tables &amp; Boards</button><button type="button" class="cat-chip" data-go="eventos" onclick="goSec('eventos')">Corporativo</button></div>
  <div class="hero">
  <div class="hero-tag">Eventos &middot; Corporativo &middot; Celebraciones</div>
  <h1 class="hero-h">Catering Punto &amp; Pausa</h1>
@@ -568,6 +569,7 @@ td{padding:9px 12px;vertical-align:middle}
 
 <!-- CATERING POR DIAS -->
 <div id="sec-catdias" style="display:none">
+<div class="cat-pick" data-catpick><button type="button" class="cat-chip" data-go="catering" onclick="goSec('catering')">Evento</button><button type="button" class="cat-chip" data-go="catdias" onclick="goSec('catdias')">Por días</button><button type="button" class="cat-chip" data-go="shabbat" onclick="goSec('shabbat')">Shabbat</button><button type="button" class="cat-chip" data-go="shiva" onclick="goSec('shiva')">Shivá / Duelos</button><button type="button" class="cat-chip" data-go="grazing" onclick="goSec('grazing')">Tables &amp; Boards</button><button type="button" class="cat-chip" data-go="eventos" onclick="goSec('eventos')">Corporativo</button></div>
   <div class="hero">
     <div class="hero-tag">Desayunos &middot; Comidas &middot; Servicio recurrente</div>
     <h1 class="hero-h">Catering por Días</h1>
@@ -582,11 +584,12 @@ td{padding:9px 12px;vertical-align:middle}
 
     <div class="ct-card">
       <div class="ct-card-h">¿Qué servicio necesitas?</div>
-      <div class="ct-modes" style="grid-template-columns:1fr 1fr">
-        <div class="ct-mode on" data-tipo="des"><div class="ct-mode-name">Desayuno</div></div>
-        <div class="ct-mode on" data-tipo="com"><div class="ct-mode-name">Comida</div></div>
+      <div class="ct-modes" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="ct-mode on" data-tipo="des"><div class="ct-mode-chk">&#10003;</div><div class="ct-mode-name">Desayuno</div></div>
+        <div class="ct-mode on" data-tipo="com"><div class="ct-mode-chk">&#10003;</div><div class="ct-mode-name">Comida</div></div>
+        <div class="ct-mode" data-tipo="cen"><div class="ct-mode-chk">&#10003;</div><div class="ct-mode-name">Cena</div></div>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px">Elige uno o ambos — puedes activar los dos para tener desayuno y comida cada día.</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Elige uno, dos o los tres — se activan los que necesites para cada día.</div>
     </div>
 
     <div class="ct-card">
@@ -632,6 +635,7 @@ td{padding:9px 12px;vertical-align:middle}
 
 <!-- SHABBAT PACKS -->
 <div id="sec-shabbat" style="display:none">
+<div class="cat-pick" data-catpick><button type="button" class="cat-chip" data-go="catering" onclick="goSec('catering')">Evento</button><button type="button" class="cat-chip" data-go="catdias" onclick="goSec('catdias')">Por días</button><button type="button" class="cat-chip" data-go="shabbat" onclick="goSec('shabbat')">Shabbat</button><button type="button" class="cat-chip" data-go="shiva" onclick="goSec('shiva')">Shivá / Duelos</button><button type="button" class="cat-chip" data-go="grazing" onclick="goSec('grazing')">Tables &amp; Boards</button><button type="button" class="cat-chip" data-go="eventos" onclick="goSec('eventos')">Corporativo</button></div>
  <div class="hero">
  <div class="hero-tag">Tradición &middot; Sabor &middot; Familia</div>
  <h1 class="hero-h">Shabbat Packs</h1>
@@ -731,8 +735,9 @@ td{padding:9px 12px;vertical-align:middle}
 
 <!-- SHIVA -->
 <div id="sec-shiva" style="display:none">
+<div class="cat-pick" data-catpick><button type="button" class="cat-chip" data-go="catering" onclick="goSec('catering')">Evento</button><button type="button" class="cat-chip" data-go="catdias" onclick="goSec('catdias')">Por días</button><button type="button" class="cat-chip" data-go="shabbat" onclick="goSec('shabbat')">Shabbat</button><button type="button" class="cat-chip" data-go="shiva" onclick="goSec('shiva')">Shivá / Duelos</button><button type="button" class="cat-chip" data-go="grazing" onclick="goSec('grazing')">Tables &amp; Boards</button><button type="button" class="cat-chip" data-go="eventos" onclick="goSec('eventos')">Corporativo</button></div>
   <div class="hero">
-    <h1 class="hero-h">Shivá</h1>
+    <h1 class="hero-h">Shivá / Duelos</h1>
     <p class="hero-p">Cuando una familia atraviesa la shivá, la comunidad la acompaña llevando alimentos para que no tenga que preocuparse por cocinar. Nosotros preparamos y entregamos con la sensibilidad que este momento requiere.</p>
   </div>
   <div class="wrap">
@@ -761,6 +766,44 @@ td{padding:9px 12px;vertical-align:middle}
       </div>
 
     </div>
+
+    <div class="sec-h">Arma tu charola de comida</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.7">Si prefieres elegir tú misma el menú, arma tu charola por persona igual que en Catering.</p>
+
+    <div class="ct-card">
+      <div class="ct-card-h"> Comensales</div>
+      <input type="number" id="shPax" min="1" value="15" style="width:110px;background:var(--s2);border:.5px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-size:18px">
+    </div>
+
+    <div class="ct-card">
+      <div class="ct-card-h"> Categoría</div>
+      <div class="ct-modes" id="shModes">
+        <div class="ct-mode on" data-cat="esencial"><div class="ct-mode-name">Esencial</div><div class="ct-mode-price">$490 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">1 proteína &middot; 1 cereal<br>1 verdura &middot; 1 ensalada</div></div>
+        <div class="ct-mode" data-cat="premium"><div class="ct-mode-name">Premium</div><div class="ct-mode-price">$560 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">2 proteínas &middot; 1 cereal<br>2 verduras &middot; 1 ensalada</div></div>
+        <div class="ct-mode" data-cat="lujo"><div class="ct-mode-name">Lujo</div><div class="ct-mode-price">$640 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">2 proteínas &middot; 2 cereales<br>2 verduras &middot; 1 ensalada</div></div>
+        <div class="ct-mode" data-cat="ejecutivo"><div class="ct-mode-name">Ejecutivo</div><div class="ct-mode-price">$720 <span style="font-size:11px;color:var(--muted)">/ persona</span></div><div class="ct-mode-desc">3 proteínas &middot; 2 cereales<br>2 verduras &middot; 2 ensaladas</div></div>
+      </div>
+    </div>
+
+    <div class="ct-card" id="shPersonaliza">
+      <div class="ct-card-h"> Personaliza <span class="ct-elig" id="shLimMsg"></span></div>
+      <div class="ct-subcat"><div class="ct-subcat-h"> Proteínas<span class="ct-count" id="shCntProt">0/1</span></div><div class="ct-grid" id="shGProt"></div></div>
+      <div class="ct-subcat"><div class="ct-subcat-h"> Cereales<span class="ct-count" id="shCntCer">0/1</span></div><div class="ct-grid" id="shGCer"></div></div>
+      <div class="ct-subcat"><div class="ct-subcat-h"> Verduras<span class="ct-count" id="shCntVerd">0/1</span></div><div class="ct-grid" id="shGVerd"></div></div>
+      <div class="ct-subcat"><div class="ct-subcat-h"> Ensaladas<span class="ct-count" id="shCntEnsal">0/1</span></div><div class="ct-grid" id="shGEnsal"></div></div>
+    </div>
+
+    <div class="ct-total">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px">Total estimado</div>
+        <div class="ct-desglose" id="shDesglose"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="ct-tot-amt" id="shTot">$0</div>
+      </div>
+    </div>
+
+    <button class="btn-wa-full" style="margin-top:8px;margin-bottom:24px" onclick="shivaMenuWA()">Confirmar charola por WhatsApp</button>
 
     <div style="background:rgba(201,169,110,0.06);border:.5px solid var(--borderg);border-radius:var(--r);padding:14px 18px;margin-bottom:24px;font-size:12px;color:var(--muted);line-height:1.8">
       Todos nuestros platillos pueden prepararse conforme a las necesidades kosher de la familia — indícanoslo al coordinar.
@@ -1031,6 +1074,7 @@ td{padding:9px 12px;vertical-align:middle}
 </div>
 <!-- TABLES & BOARDS -->
 <div id="sec-grazing" style="display:none">
+<div class="cat-pick" data-catpick><button type="button" class="cat-chip" data-go="catering" onclick="goSec('catering')">Evento</button><button type="button" class="cat-chip" data-go="catdias" onclick="goSec('catdias')">Por días</button><button type="button" class="cat-chip" data-go="shabbat" onclick="goSec('shabbat')">Shabbat</button><button type="button" class="cat-chip" data-go="shiva" onclick="goSec('shiva')">Shivá / Duelos</button><button type="button" class="cat-chip" data-go="grazing" onclick="goSec('grazing')">Tables &amp; Boards</button><button type="button" class="cat-chip" data-go="eventos" onclick="goSec('eventos')">Corporativo</button></div>
   <div class="hero">
     <div class="hero-tag">Artesanal &middot; Visual &middot; Delicioso</div>
     <h1 class="hero-h">Tables &amp; Boards</h1>
@@ -1393,6 +1437,7 @@ td{padding:9px 12px;vertical-align:middle}
 
 <!-- EVENTOS CORPORATIVOS -->
 <div id="sec-eventos" style="display:none">
+<div class="cat-pick" data-catpick><button type="button" class="cat-chip" data-go="catering" onclick="goSec('catering')">Evento</button><button type="button" class="cat-chip" data-go="catdias" onclick="goSec('catdias')">Por días</button><button type="button" class="cat-chip" data-go="shabbat" onclick="goSec('shabbat')">Shabbat</button><button type="button" class="cat-chip" data-go="shiva" onclick="goSec('shiva')">Shivá / Duelos</button><button type="button" class="cat-chip" data-go="grazing" onclick="goSec('grazing')">Tables &amp; Boards</button><button type="button" class="cat-chip" data-go="eventos" onclick="goSec('eventos')">Corporativo</button></div>
   <div class="hero">
     <div class="hero-tag">Desayunos &middot; Comidas &middot; Coffee Breaks &middot; Networking</div>
     <h1 class="hero-h">Eventos Corporativos</h1>
@@ -1447,88 +1492,6 @@ td{padding:9px 12px;vertical-align:middle}
     </div>
 
   </div>
-</div>
-
-<!-- CAFETERIAS DE COLEGIOS -->
-<div id="sec-colegios" style="display:none">
-  <div class="hero">
-    <div class="hero-tag">Desayunos &middot; Comidas &middot; Colaciones</div>
-    <h1 class="hero-h">Cafeterías de Colegios</h1>
-    <p class="hero-p">Operamos el servicio de cafetería de tu institución educativa, con menús balanceados y adecuados para cada nivel. Llena el formulario y armamos una propuesta para tu colegio.</p>
-  </div>
-  <div class="wrap">
-
-    <div class="field"><label>Nombre del colegio <span class="req">*</span></label><input type="text" id="colNombre" placeholder="Nombre de la institución"></div>
-
-    <div class="field">
-      <label>Nivel educativo <span class="req">*</span></label>
-      <select id="colNivel" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">
-        <option value="">-- Selecciona --</option>
-        <option value="Maternal / Preescolar">Maternal / Preescolar</option>
-        <option value="Primaria">Primaria</option>
-        <option value="Secundaria">Secundaria</option>
-        <option value="Preparatoria">Preparatoria</option>
-        <option value="Varios niveles">Varios niveles</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Número aproximado de alumnos <span class="req">*</span></label>
-      <select id="colAlumnos" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">
-        <option value="">-- Selecciona --</option>
-        <option value="Menos de 100">Menos de 100</option>
-        <option value="100-300">100-300</option>
-        <option value="300-600">300-600</option>
-        <option value="600-1000">600-1000</option>
-        <option value="Más de 1000">Más de 1000</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>¿Qué servicio necesitan? <span class="req">*</span></label>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
-        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Desayuno" style="accent-color:var(--gold);width:16px;height:16px">Desayuno</label>
-        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Comida" style="accent-color:var(--gold);width:16px;height:16px">Comida</label>
-        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Colaciones / snacks" style="accent-color:var(--gold);width:16px;height:16px">Colaciones / snacks</label>
-        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--muted)"><input type="checkbox" class="colSvc" value="Venta en cafetería (mostrador)" style="accent-color:var(--gold);width:16px;height:16px">Venta en cafetería (mostrador)</label>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Días de servicio <span class="req">*</span></label>
-      <select id="colDias" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">
-        <option value="">-- Selecciona --</option>
-        <option value="Lunes a viernes">Lunes a viernes</option>
-        <option value="Días específicos">Días específicos</option>
-      </select>
-    </div>
-
-    <div class="field"><label>Fecha deseada de inicio <span class="req">*</span></label><input type="date" id="colFecha" style="color-scheme:dark"></div>
-    <div class="field"><label>Nombre de contacto <span class="req">*</span></label><input type="text" id="colContacto" placeholder="Tu nombre"></div>
-    <div class="field"><label>Cargo en el colegio <span class="opt">(opcional)</span></label><input type="text" id="colCargo" placeholder="Ej. Directora, Administración"></div>
-    <div class="field"><label>Código postal / ubicación <span class="req">*</span></label><input type="text" id="colCp" placeholder="Ej. 11000" maxlength="5" inputmode="numeric"></div>
-
-    <div class="field"><label>Alergias o requerimientos especiales <span class="opt">(opcional)</span></label><textarea id="colAlergias" rows="2" placeholder="Ej. alumnos con alergias a nueces, opciones vegetarianas, kosher, etc." style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:10px 12px;color:var(--text);font-size:13px;resize:vertical"></textarea></div>
-
-    <div class="field"><label>Comentarios adicionales <span class="opt">(opcional)</span></label><textarea id="colComentarios" rows="3" placeholder="Duración del ciclo escolar, horarios, o cualquier detalle que debamos saber" style="width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:10px 12px;color:var(--text);font-size:13px;resize:vertical"></textarea></div>
-
-    <button class="btn-primary" style="width:100%;display:block;text-align:center;padding:13px 20px;font-size:14px;font-weight:700;border:none;border-radius:8px;cursor:pointer;background:var(--gold);color:#0F0F0F;margin-top:8px" onclick="cotizarColegio()">Solicitar propuesta</button>
-
-    <div class="ct-anticipo" style="margin-top:20px">
-      <div class="ct-ant-h">¿Prefieres platicarlo directamente?</div>
-      <div class="ct-ant-p">Con gusto agendamos una llamada o visita para conocer las necesidades específicas de tu colegio.</div>
-      <button class="btn-wa-full" style="margin-top:14px" onclick="openWA()">Consultar por WhatsApp</button>
-    </div>
-
-  </div>
-</div>
-
-<div class="sticky-bar" id="stickyBar">
- <div>
- <div style="font-size:11px;color:var(--muted)">Total sin envío</div>
- <div style="font-family:var(--serif);font-size:20px;color:var(--gold)" id="sbAmt">$0</div>
- </div>
- <button onclick="showCart()" style="background:var(--gold);color:#0F0F0F;border:none;border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer">Ver carrito</button>
 </div>
 
 <!-- CART PANEL -->
@@ -2265,14 +2228,20 @@ document.querySelectorAll('.nav-tab').forEach(function(tab) {
 });
 
 function goSec(sec) {
+ var CAT_GROUP = ['catering','catdias','shabbat','shiva','grazing','eventos'];
+ var navSec = CAT_GROUP.indexOf(sec) >= 0 ? 'catering' : sec;
  document.querySelectorAll('.nav-tab').forEach(function(t) {
- t.classList.toggle('on', t.dataset.sec === sec);
+ t.classList.toggle('on', t.dataset.sec === navSec);
  });
- ['home','vacuum','lunch','catering','catdias','shabbat','shiva','cursos','grazing','semilla','membresia','factura','eventos','colegios'].forEach(function(s) {
+ document.querySelectorAll('.cat-chip').forEach(function(c) {
+ c.classList.toggle('on', c.dataset.go === sec);
+ });
+ ['home','vacuum','lunch','catering','catdias','shabbat','shiva','cursos','grazing','semilla','membresia','factura','eventos'].forEach(function(s) {
  var el = document.getElementById('sec-' + s);
  if (el) el.style.display = s === sec ? 'block' : 'none';
  });
  if (sec === 'catering') initCatering();
+ if (sec === 'shiva') initShivaMenu();
  if (sec === 'catdias') initCatDias();
  if (sec === 'shabbat') initShabbat();
   if (sec === 'cursos') initCursos();
@@ -2517,13 +2486,13 @@ function updateCtLimMsg() {
  updateCtCounts();
 }
 
-document.querySelectorAll('.ct-mode').forEach(function(btn) {
+document.querySelectorAll('#sec-catering .ct-mode').forEach(function(btn) {
  btn.addEventListener('click', function() {
  ctCat = btn.dataset.cat;
- document.querySelectorAll('.ct-mode').forEach(function(b) { b.classList.remove('on'); });
+ document.querySelectorAll('#sec-catering .ct-mode').forEach(function(b) { b.classList.remove('on'); });
  btn.classList.add('on');
  ctSel = {prot:[],cer:[],verd:[],ensal:[],bot:[]};
- document.querySelectorAll('.ct-item').forEach(function(el) {
+ document.querySelectorAll('#sec-catering .ct-item').forEach(function(el) {
  el.classList.remove('on');
  el.querySelector('.ct-chk').textContent = '';
  });
@@ -3926,41 +3895,6 @@ function cotizarEvento() {
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
 }
 
-// ============================================================
-// CAFETERIAS DE COLEGIOS
-// ============================================================
-function cotizarColegio() {
-  var nombre = document.getElementById('colNombre').value.trim();
-  var nivel = document.getElementById('colNivel').value;
-  var alumnos = document.getElementById('colAlumnos').value;
-  var dias = document.getElementById('colDias').value;
-  var fecha = document.getElementById('colFecha').value;
-  var contacto = document.getElementById('colContacto').value.trim();
-  var cargo = document.getElementById('colCargo').value.trim();
-  var cp = document.getElementById('colCp').value.trim();
-  var alergias = document.getElementById('colAlergias').value.trim();
-  var comentarios = document.getElementById('colComentarios').value.trim();
-  var svcs = Array.prototype.slice.call(document.querySelectorAll('.colSvc:checked')).map(function(el) { return el.value; });
-
-  if (!nombre || !nivel || !alumnos || svcs.length === 0 || !dias || !fecha || !contacto || !cp) {
-    alert('Por favor completa los campos obligatorios (nombre del colegio, nivel, número de alumnos, servicio, días, fecha, contacto y código postal).');
-    return;
-  }
-
-  var msg = 'Hola, quiero solicitar una propuesta para la cafetería de mi colegio.\n\n' +
-    'Colegio: ' + nombre + '\n' +
-    'Nivel educativo: ' + nivel + '\n' +
-    'Número de alumnos: ' + alumnos + '\n' +
-    'Servicio: ' + svcs.join(', ') + '\n' +
-    'Días de servicio: ' + dias + '\n' +
-    'Fecha deseada de inicio: ' + fecha + '\n' +
-    'Contacto: ' + contacto + (cargo ? (' (' + cargo + ')') : '') + '\n' +
-    'Código postal / ubicación: ' + cp + '\n' +
-    (alergias ? ('Alergias / requerimientos especiales: ' + alergias + '\n') : '') +
-    (comentarios ? ('Comentarios: ' + comentarios + '\n') : '') +
-    '\nPor favor envíenme una propuesta.';
-  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
-}
 
 
 
@@ -4039,9 +3973,134 @@ function openWA() { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(
 function shivaWA() { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quisiera coordinar alimentos para una shivá. Cuando puedan, me indican los detalles para organizarlo. Gracias.')); }
 
 // ============================================================
+// SHIVA - ARMA TU CHAROLA (paquete + platillos)
+// ============================================================
+var shCat = 'esencial';
+var shSel = {prot:[],cer:[],verd:[],ensal:[]};
+
+function initShivaMenu() {
+  if (document.getElementById('shGProt').dataset.built) { shRecalc(); return; }
+  document.getElementById('shGProt').dataset.built = '1';
+
+  shBuildItems('shGProt', CT_PROT, 'prot');
+  shBuildItems('shGCer', CT_CER, 'cer');
+  shBuildItems('shGVerd', CT_VERD, 'verd');
+  shBuildItems('shGEnsal', CT_ENSAL, 'ensal');
+
+  document.querySelectorAll('#shModes .ct-mode').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      shCat = btn.dataset.cat;
+      document.querySelectorAll('#shModes .ct-mode').forEach(function(b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+      shSel = {prot:[],cer:[],verd:[],ensal:[]};
+      document.querySelectorAll('#shPersonaliza .ct-item').forEach(function(el) {
+        el.classList.remove('on','disabled');
+        el.querySelector('.ct-chk').textContent = '';
+      });
+      shUpdateLimMsg();
+      shRecalc();
+    });
+  });
+
+  document.getElementById('shPax').addEventListener('input', shRecalc);
+
+  shUpdateLimMsg();
+  shRecalc();
+}
+
+function shBuildItems(gridId, items, cat) {
+  var grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  items.forEach(function(item, i) {
+    var d = document.createElement('div');
+    d.className = 'ct-item';
+    d.dataset.cat = cat;
+    d.dataset.idx = i;
+    d.innerHTML = '<div class="ct-chk"></div><div class="ct-item-name">' + item.n + '</div>';
+    d.addEventListener('click', function() { shPick(cat, item, d); });
+    grid.appendChild(d);
+  });
+}
+
+function shPick(cat, item, el) {
+  var lim = CT_CATS[shCat][cat];
+  var arr = shSel[cat];
+
+  if (el.classList.contains('disabled')) {
+    showToast('Limite alcanzado: ' + lim + (lim === 1 ? ' opción' : ' opciones') + '. Deselecciona una para cambiar.');
+    return;
+  }
+
+  var ei = arr.findIndex(function(x) { return x.n === item.n; });
+  if (ei >= 0) {
+    arr.splice(ei, 1);
+    el.classList.remove('on');
+    el.querySelector('.ct-chk').textContent = '';
+    var grid = el.closest('.ct-grid');
+    if (grid) grid.querySelectorAll('.ct-item').forEach(function(it) { it.classList.remove('disabled'); });
+  } else {
+    if (arr.length >= lim) {
+      showToast('Limite alcanzado: ' + lim + (lim === 1 ? ' opción' : ' opciones') + '. Deselecciona una para cambiar.');
+      return;
+    }
+    arr.push(item);
+    el.classList.add('on');
+    el.querySelector('.ct-chk').textContent = '\u2713';
+    if (arr.length >= lim) {
+      var grid2 = el.closest('.ct-grid');
+      if (grid2) grid2.querySelectorAll('.ct-item:not(.on)').forEach(function(it) { it.classList.add('disabled'); });
+    }
+  }
+  shUpdateCounts();
+  shRecalc();
+}
+
+function shUpdateCounts() {
+  var lim = CT_CATS[shCat];
+  var map = {prot:'Prot',cer:'Cer',verd:'Verd',ensal:'Ensal'};
+  Object.keys(map).forEach(function(cat) {
+    var el = document.getElementById('shCnt' + map[cat]);
+    if (el) el.textContent = shSel[cat].length + '/' + lim[cat];
+  });
+}
+
+function shUpdateLimMsg() {
+  var lim = CT_CATS[shCat];
+  document.getElementById('shLimMsg').textContent =
+    'Elige hasta ' + lim.prot + ' proteina' + (lim.prot > 1 ? 's' : '') +
+    ', ' + lim.cer + ' cereal' + (lim.cer > 1 ? 'es' : '') +
+    ', ' + lim.verd + ' verdura' + (lim.verd > 1 ? 's' : '') +
+    ' y ' + lim.ensal + ' ensalada' + (lim.ensal > 1 ? 's' : '') + '.';
+  shUpdateCounts();
+}
+
+function shRecalc() {
+  var pax = Math.max(1, parseInt(document.getElementById('shPax').value) || 1);
+  var precioP = CT_CATS[shCat].precio;
+  var total = precioP * pax;
+  var dh = '<div class="ct-desglose-row"><span>' + shCat.charAt(0).toUpperCase() + shCat.slice(1) + ' (' + pax + ' pax &times; ' + fmt(precioP) + ')</span><span>' + fmt(total) + '</span></div>';
+  document.getElementById('shDesglose').innerHTML = dh;
+  document.getElementById('shTot').textContent = fmt(total);
+}
+
+function shivaMenuWA() {
+  var pax = Math.max(1, parseInt(document.getElementById('shPax').value) || 1);
+  var total = document.getElementById('shTot').textContent;
+  var msg = 'Hola, quisiera coordinar una charola de comida para una shivá.\n\n' +
+    'Categoría: ' + shCat.charAt(0).toUpperCase() + shCat.slice(1) + '\n' +
+    'Comensales: ' + pax + '\n';
+  if (shSel.prot.length) msg += 'Proteínas: ' + shSel.prot.map(function(x){return x.n;}).join(', ') + '\n';
+  if (shSel.cer.length) msg += 'Cereales: ' + shSel.cer.map(function(x){return x.n;}).join(', ') + '\n';
+  if (shSel.verd.length) msg += 'Verduras: ' + shSel.verd.map(function(x){return x.n;}).join(', ') + '\n';
+  if (shSel.ensal.length) msg += 'Ensaladas: ' + shSel.ensal.map(function(x){return x.n;}).join(', ') + '\n';
+  msg += '\nTotal estimado: ' + total + '\n\nPor favor ayúdenme a coordinar el día y la entrega.';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
+}
+
+// ============================================================
 // CATERING POR DIAS
 // ============================================================
-var cdTipos = {des:true, com:true};
+var cdTipos = {des:true, com:true, cen:false};
 var cdCat = 'esencial';
 var cdSqty = {};
 SVCS.forEach(function(s) { cdSqty[s.k] = 0; });
@@ -4115,10 +4174,18 @@ function buildCdSvcs() {
   });
 }
 
+function cdEtiquetaComidas() {
+  var labels = [];
+  if (cdTipos.des) labels.push('Desayuno');
+  if (cdTipos.com) labels.push('Comida');
+  if (cdTipos.cen) labels.push('Cena');
+  return labels.length ? labels.join(' + ') : 'Sin servicio elegido';
+}
+
 function cdRecalc() {
   var dias = Math.max(1, parseInt(document.getElementById('cdDias').value) || 1);
   var pax = Math.max(1, parseInt(document.getElementById('cdPax').value) || 1);
-  var comidas = (cdTipos.des ? 1 : 0) + (cdTipos.com ? 1 : 0);
+  var comidas = (cdTipos.des ? 1 : 0) + (cdTipos.com ? 1 : 0) + (cdTipos.cen ? 1 : 0);
   var precioP = CT_CATS[cdCat].precio;
   var costoAlimentos = precioP * pax * comidas * dias;
 
@@ -4131,7 +4198,7 @@ function cdRecalc() {
   });
 
   var total = costoAlimentos + costoSvcs;
-  var etiquetaComida = comidas === 2 ? 'Desayuno + Comida' : (cdTipos.des ? 'Desayuno' : cdTipos.com ? 'Comida' : 'Sin servicio elegido');
+  var etiquetaComida = cdEtiquetaComidas();
 
   dh += '<div class="ct-desglose-row"><span>Alimentos (' + etiquetaComida + ', ' + pax + ' pax &times; ' + dias + ' día' + (dias > 1 ? 's' : '') + ')</span><span>' + fmt(costoAlimentos) + '</span></div>';
   if (costoSvcs > 0) dh += '<div class="ct-desglose-row"><span>Servicios adicionales</span><span>' + fmt(costoSvcs) + '</span></div>';
@@ -4143,9 +4210,9 @@ function cdRecalc() {
 function catDiasWA() {
   var dias = Math.max(1, parseInt(document.getElementById('cdDias').value) || 1);
   var pax = Math.max(1, parseInt(document.getElementById('cdPax').value) || 1);
-  var comidas = (cdTipos.des ? 1 : 0) + (cdTipos.com ? 1 : 0);
-  if (comidas === 0) { alert('Elige al menos Desayuno o Comida.'); return; }
-  var etiquetaComida = comidas === 2 ? 'Desayuno y Comida' : (cdTipos.des ? 'Desayuno' : 'Comida');
+  var comidas = (cdTipos.des ? 1 : 0) + (cdTipos.com ? 1 : 0) + (cdTipos.cen ? 1 : 0);
+  if (comidas === 0) { alert('Elige al menos un servicio (Desayuno, Comida o Cena).'); return; }
+  var etiquetaComida = cdEtiquetaComidas();
   var total = document.getElementById('cdTot').textContent;
 
   var msg = 'Hola, quiero contratar Catering por Días.\n\n' +
