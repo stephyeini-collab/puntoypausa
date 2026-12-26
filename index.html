@@ -60,6 +60,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .hero-tag{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
 .hero-h{font-family:var(--serif);font-size:28px;color:var(--text);font-weight:normal;margin-bottom:8px}
 .hero-p{font-size:13px;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto}
+#sec-vacuum .hero{padding:16px 20px 14px}
+#sec-vacuum .hero-tag{margin-bottom:6px}
+#sec-vacuum .hero-h{font-size:21px;margin-bottom:4px}
+#sec-vacuum .hero-p{font-size:12px;line-height:1.5}
+#sec-vacuum .wrap{padding-top:14px}
 
 /* CONTENT */
 .wrap{padding:24px 20px;max-width:960px;margin:0 auto}
@@ -373,8 +378,8 @@ td{padding:9px 12px;vertical-align:middle}
  <div class="wrap">
 
  <!-- ACORDEON COMO CALENTAR -->
- <div style="margin-bottom:20px;border:.5px solid var(--borderg);border-radius:var(--r);overflow:hidden">
-   <button onclick="toggleCalentar()" id="calentarBtn" style="width:100%;background:var(--s2);border:none;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left">
+ <div style="margin-bottom:10px;border:.5px solid var(--borderg);border-radius:var(--r);overflow:hidden">
+   <button onclick="toggleCalentar()" id="calentarBtn" style="width:100%;background:var(--s2);border:none;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left">
      <div style="display:flex;align-items:center;gap:10px">
        <span style="font-size:16px">🍲</span>
        <span style="font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.03em">¿Cómo calentar tu pack?</span>
@@ -416,8 +421,8 @@ td{padding:9px 12px;vertical-align:middle}
    </div>
  </div>
 
- <div style="margin-bottom:20px;border:.5px solid var(--borderg);border-radius:var(--r);overflow:hidden">
-   <button onclick="toggleDuracion()" id="duracionBtn" style="width:100%;background:var(--s2);border:none;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left">
+ <div style="margin-bottom:10px;border:.5px solid var(--borderg);border-radius:var(--r);overflow:hidden">
+   <button onclick="toggleDuracion()" id="duracionBtn" style="width:100%;background:var(--s2);border:none;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left">
      <div style="display:flex;align-items:center;gap:10px">
        <span style="font-size:16px">❄️</span>
        <span style="font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.03em">Duración y conservación</span>
@@ -430,15 +435,15 @@ td{padding:9px 12px;vertical-align:middle}
    </div>
  </div>
 
- <div id="loyaltyWidget" style="margin-bottom:20px;background:rgba(201,169,110,0.06);border:.5px solid var(--borderg);border-radius:var(--r);padding:16px 18px"></div>
-
- <div class="sec-h">Productos</div>
+  <div class="sec-h">Productos</div>
 
  <input class="search" placeholder="Buscar producto..." id="searchBox">
  <table>
  <thead><tr><th>Producto</th><th>Cantidad</th><th style="text-align:right">Precio</th><th></th></tr></thead>
  <tbody id="prodTable"></tbody>
  </table>
+
+ <div id="loyaltyWidget" style="margin-top:24px;background:rgba(201,169,110,0.06);border:.5px solid var(--borderg);border-radius:var(--r);padding:16px 18px"></div>
  </div>
 </div>
 
