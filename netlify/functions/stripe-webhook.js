@@ -42,6 +42,9 @@ exports.handler = async function (event) {
             'Entrega: ' + (m.address || '') + '\n' +
             (m.orderNote ? 'Referencias: ' + m.orderNote + '\n' : '') +
             '\nProductos:\n' + itemsText + '\n\n' +
+            (session.total_details && session.total_details.amount_discount > 0
+              ? 'Descuento: -$' + (session.total_details.amount_discount / 100).toLocaleString('es-MX') + ' MXN' + (m.coupon ? ' (' + m.coupon + ')' : '') + '\n'
+              : '') +
             'Monto: $' + amount + ' MXN'
           );
         } else if (session.mode === 'subscription') {

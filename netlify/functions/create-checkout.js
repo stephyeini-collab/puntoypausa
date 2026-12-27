@@ -4,6 +4,7 @@
 // que se redirige al cliente para pagar con tarjeta o Apple Pay.
 
 const Stripe = require('stripe');
+const { findPromo } = require('./lib/coupons');
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
@@ -46,12 +47,45 @@ exports.handler = async function (event) {
       };
     });
 
+    // Descuento. Un solo descuento por pedido.
+    // 1) Si trae codigo de cupon, se valida aqui con Stripe (no se confia en la pagina).
+    // 2) Si no, se aplica el descuento automatico de cumpleanos o lealtad (maximo 10%).
+    const subtotalPesos = items
+      .filter(function (it) { return !/^Propina/.test(String(it.name)); })
+      .reduce(function (s, it) { return s + Number(it.price) * (it.qty || 1); }, 0);
+    const couponCode = String(body.couponCode || '').trim().toUpperCase().slice(0, 40);
+    const clientDiscount = Math.max(0, Number(body.clientDiscount) || 0);
+    let discounts;
+    let couponMeta = '';
+    if (couponCode) {
+      const promo = await findPromo(stripe, couponCode, subtotalPesos);
+      if (!promo.ok) {
+        return { statusCode: 400, body: JSON.stringify({ error: promo.message }) };
+      }
+      discounts = [{ promotion_code: promo.id }];
+      couponMeta = promo.code;
+    } else if (clientDiscount > 0) {
+      const amt = Math.min(Math.round(clientDiscount), Math.floor(subtotalPesos * 0.10));
+      if (amt > 0) {
+        const c = await stripe.coupons.create({
+          amount_off: amt * 100,
+          currency: 'mxn',
+          duration: 'once',
+          max_redemptions: 1,
+          name: 'Descuento Punto y Pausa',
+        });
+        discounts = [{ coupon: c.id }];
+        couponMeta = 'AUTO-' + amt;
+      }
+    }
+
     const siteUrl = process.env.SITE_URL || 'https://TU-SITIO.netlify.app';
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       payment_method_types: ['card'],
       line_items: line_items,
+      discounts: discounts,
       success_url: siteUrl + '/?pago=exito&ref=' + orderRef,
       client_reference_id: orderRef,
       customer_email: customerEmail || undefined,
@@ -63,6 +97,7 @@ exports.handler = async function (event) {
         customerEmail: customerEmail,
         address: address.slice(0, 450),
         orderNote: orderNote.slice(0, 450),
+        coupon: couponMeta,
       },
       payment_intent_data: {
         description: 'Pedido ' + orderRef,
