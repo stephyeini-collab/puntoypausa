@@ -2,7 +2,7 @@
 //  1) Correo con Resend (RESEND_API_KEY y NOTIFY_EMAIL en Netlify)
 //  2) WhatsApp con CallMeBot (CALLMEBOT_PHONE y CALLMEBOT_APIKEY en Netlify)
 
-async function sendEmail(message) {
+async function sendEmail(message, attachments) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.NOTIFY_EMAIL;
   if (!key || !to) return { ok: false, skipped: true };
@@ -17,7 +17,8 @@ async function sendEmail(message) {
         from: 'Punto & Pausa <onboarding@resend.dev>',
         to: [to],
         subject,
-        text: message
+        text: message,
+        ...(attachments && attachments.length ? { attachments } : {})
       })
     });
     const body = await res.text();
@@ -49,8 +50,9 @@ async function sendWhatsApp(message) {
   }
 }
 
-async function notifyStephany(message) {
-  const [mail, wa] = await Promise.all([sendEmail(message), sendWhatsApp(message)]);
+async function notifyStephany(message, opts) {
+  const attachments = opts && opts.attachments;
+  const [mail, wa] = await Promise.all([sendEmail(message, attachments), sendWhatsApp(message)]);
   if (!mail.ok && !wa.ok) {
     console.error('No se pudo avisar por ningun canal. Mensaje:', message);
   }

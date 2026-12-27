@@ -4,6 +4,9 @@
 
 const Stripe = require('stripe');
 const { notifyStephany } = require('./lib/notify');
+const { saveOrder } = require('./lib/orders');
+const { saveMembership, endMembership } = require('./lib/members');
+const { sendMail } = require('./lib/mail');
 
 exports.handler = async function (event) {
   const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
@@ -29,10 +32,24 @@ exports.handler = async function (event) {
           const name = m.customerName || 'Cliente';
           const amount = (session.amount_total / 100).toLocaleString('es-MX');
           let itemsText = '';
+          let itemsList = [];
           try {
             const li = await stripe.checkout.sessions.listLineItems(session.id, { limit: 50 });
             itemsText = li.data.map(function (it) { return '- ' + it.description + ' x' + it.quantity; }).join('\n');
+            itemsList = li.data.map(function (it) { return { name: it.description, qty: it.quantity, price: ((it.price && it.price.unit_amount) || 0) / 100 }; });
           } catch (e) { console.error('No se pudieron leer los productos:', e.message); }
+          // Guardar el pedido para "Mi cuenta" y avisar al cliente por correo (si está configurado)
+          try {
+            const cEmail = (m.customerEmail || (session.customer_details && session.customer_details.email) || '').toLowerCase();
+            const oRef = m.orderRef || session.client_reference_id;
+            if (cEmail && oRef) {
+              await saveOrder(event, { ref: oRef, email: cEmail, method: 'card', status: 'paid', items: itemsList,
+                total: session.amount_total / 100, discount: ((session.total_details && session.total_details.amount_discount) || 0) / 100,
+                address: m.address || '', customerName: name, customerPhone: m.customerPhone || '' });
+              await sendMail({ to: cEmail, subject: 'Recibimos tu pedido ' + oRef,
+                text: 'Hola ' + name + ',\n\nGracias por tu pedido en Punto & Pausa. Recibimos tu pago.\n\nNo. de pedido: ' + oRef + '\nTotal: $' + amount + ' MXN\n\nProductos:\n' + itemsText + '\n\nTe contactaremos por WhatsApp para confirmar tu entrega. Puedes ver tu pedido en Mi cuenta: https://puntoypausa.com\n\nPunto & Pausa' });
+            }
+          } catch (e) { console.error('No se pudo guardar el pedido:', e.message); }
           await notifyStephany(
             'Nuevo pedido pagado\n' +
             'No. de confirmacion: ' + (m.orderRef || session.client_reference_id || 'sin numero') + '\n\n' +
@@ -50,6 +67,10 @@ exports.handler = async function (event) {
         } else if (session.mode === 'subscription') {
           const name = session.metadata && session.metadata.customerName ? session.metadata.customerName : 'Cliente';
           const freq = session.metadata && session.metadata.freq ? session.metadata.freq : '';
+          try {
+            const mEmail = ((session.customer_details && session.customer_details.email) || '').toLowerCase();
+            await saveMembership(event, mEmail, { id: session.subscription, freq: freq, since: new Date().toISOString(), status: 'active', name: name });
+          } catch (e) { console.error('No se pudo guardar la membresía:', e.message); }
           await notifyStephany(
             '🎉 Nueva membresía activada\n\n' +
             'Cliente: ' + name + '\n' +
@@ -94,6 +115,7 @@ exports.handler = async function (event) {
       // La suscripción se canceló (por falta de pago repetida, o porque el cliente canceló)
       case 'customer.subscription.deleted': {
         const sub = stripeEvent.data.object;
+        try { await endMembership(event, sub.id); } catch (e) { console.error('No se pudo cerrar la membresía:', e.message); }
         const name = sub.metadata && sub.metadata.customerName ? sub.metadata.customerName : 'Cliente';
         await notifyStephany(
           '🔴 Membresía cancelada\n\n' +
