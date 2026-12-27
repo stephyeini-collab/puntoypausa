@@ -1527,6 +1527,17 @@ td{padding:9px 12px;vertical-align:middle}
  </div>
  <div style="font-size:11px;color:var(--muted)" id="couponMsg"></div>
  </div>
+ <div id="promoBox" style="margin-bottom:12px">
+ <div id="promoForm" style="display:flex;gap:8px">
+ <input id="promoInput" type="text" placeholder="Código de cupón" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" style="flex:1;min-width:0;background:var(--s2);border:.5px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;letter-spacing:.06em;text-transform:uppercase">
+ <button id="promoBtn" onclick="applyPromo()" style="background:none;border:.5px solid var(--gold);color:var(--gold);border-radius:8px;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.05em;cursor:pointer">Aplicar</button>
+ </div>
+ <div id="promoApplied" style="display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(201,169,110,0.1);border:.5px solid var(--borderg);border-radius:8px;padding:10px 12px">
+ <div><div style="font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.05em" id="promoAppliedCode"></div><div style="font-size:11px;color:var(--muted)" id="promoAppliedLbl"></div></div>
+ <button onclick="removePromo()" style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer">Quitar</button>
+ </div>
+ <div id="promoMsg" style="font-size:11px;margin-top:6px;display:none"></div>
+ </div>
  <div class="cart-tot-row"><div class="cart-tot-lbl">Subtotal</div><div style="font-size:16px;color:var(--muted)" id="cartSub">$0</div></div>
  <div class="cart-tot-row" id="discRow" style="display:none"><div class="cart-tot-lbl" style="color:var(--gold)">Descuento</div><div style="font-size:16px;color:var(--gold)" id="cartDisc"></div></div>
  <div class="cart-tot-row"><div class="cart-tot-lbl">Total</div><div class="cart-tot-amt" id="cartTot">$0</div></div>
@@ -1791,7 +1802,7 @@ const STORE = 'pyp_client';
 const DB = 'pyp_db';
 const CP_SALIDA = '52764';
 
-const fmt = n => '$' + Math.round(n).toLocaleString('es-MX');
+const fmt = n => { var r = Math.round(n*100)/100; return '$' + (r % 1 ? r.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2}) : r.toLocaleString('es-MX')); };
 
 const PRODUCTS = [
  // Kipes y masas
@@ -2715,7 +2726,63 @@ function removeCart(id) {
  renderCart();
 }
 
+// ---- CUPON POR CODIGO (se valida con Stripe) ----
+var promoApplied = null; // {code, label, pct, amount, min}
+function getPromoDiscount(sub) {
+ if (!promoApplied) return 0;
+ if (promoApplied.min && sub < promoApplied.min) return 0;
+ if (promoApplied.pct) return Math.round(sub * promoApplied.pct) / 100;
+ return Math.min(promoApplied.amount || 0, sub);
+}
+function setPromoMsg(txt, ok) {
+ var m = document.getElementById('promoMsg');
+ if (!m) return;
+ m.textContent = txt || '';
+ m.style.display = txt ? 'block' : 'none';
+ m.style.color = ok ? 'var(--gold)' : '#e07a6a';
+}
+function renderPromoUI(sub) {
+ var form = document.getElementById('promoForm'), box = document.getElementById('promoApplied');
+ if (!form || !box) return;
+ if (promoApplied) {
+ form.style.display = 'none'; box.style.display = 'flex';
+ document.getElementById('promoAppliedCode').textContent = promoApplied.code;
+ document.getElementById('promoAppliedLbl').textContent = promoApplied.label;
+ if (promoApplied.min && sub < promoApplied.min) {
+ setPromoMsg('Agrega $' + Math.round(promoApplied.min - sub).toLocaleString('es-MX') + ' más para activar este cupón.', false);
+ } else { setPromoMsg('Cupón aplicado.', true); }
+ } else {
+ form.style.display = 'flex'; box.style.display = 'none';
+ }
+}
+function applyPromo() {
+ var inp = document.getElementById('promoInput'), btn = document.getElementById('promoBtn');
+ var code = (inp.value || '').trim().toUpperCase();
+ if (!code) { setPromoMsg('Escribe tu código de cupón.', false); return; }
+ btn.disabled = true; btn.textContent = '...'; setPromoMsg('', true);
+ fetch('/.netlify/functions/validate-coupon', {
+ method: 'POST', headers: {'Content-Type': 'application/json'},
+ body: JSON.stringify({ code: code })
+ }).then(function(r) { return r.json(); }).then(function(d) {
+ btn.disabled = false; btn.textContent = 'Aplicar';
+ if (d && d.ok) {
+ promoApplied = { code: d.code, label: d.label, pct: d.percent_off, amount: d.amount_off, min: d.minimum };
+ inp.value = ''; renderCart();
+ } else {
+ setPromoMsg((d && d.message) || 'Este cupón no es válido.', false);
+ }
+ }).catch(function() {
+ btn.disabled = false; btn.textContent = 'Aplicar';
+ setPromoMsg('No se pudo revisar el cupón. Intenta de nuevo.', false);
+ });
+}
+function removePromo() { promoApplied = null; setPromoMsg('', true); renderCart(); }
+document.addEventListener('keydown', function(e) {
+ if (e.key === 'Enter' && e.target && e.target.id === 'promoInput') { e.preventDefault(); applyPromo(); }
+});
+
 function getCouponDiscount(subtotal) {
+ if (promoApplied) return getPromoDiscount(subtotal);
  if (!activeCoupon || Date.now() > activeCoupon.expiry) { activeCoupon = null; return 0; }
  return subtotal >= COUPON_MIN ? Math.round(subtotal * 0.1) : 0;
 }
@@ -2740,13 +2807,14 @@ function renderCart() {
  if (totalDisc > 0) document.getElementById('cartDisc').textContent = '-' + fmt(totalDisc);
 
  var cBar = document.getElementById('couponBar');
- if (activeCoupon && Date.now() < activeCoupon.expiry) {
+ if (activeCoupon && Date.now() < activeCoupon.expiry && !promoApplied) {
  cBar.classList.add('on');
  document.getElementById('couponDisc').textContent = disc > 0 ? '-' + fmt(disc) : '';
  document.getElementById('couponMsg').textContent = sub < COUPON_MIN
  ? 'Agrega $' + Math.round(COUPON_MIN - sub).toLocaleString('es-MX') + ' mas para activar el descuento'
  : 'Descuento del 10% aplicado!';
  } else { cBar.classList.remove('on'); }
+ renderPromoUI(sub);
 
  var body = document.getElementById('cartBody');
  var btnVaciar = document.getElementById('btnVaciar');
@@ -3000,6 +3068,9 @@ function submitOrder() {
  document.getElementById('btnPay').disabled = true;
  document.getElementById('btnPay').textContent = 'Conectando con Stripe...';
  saveData(false, true);
+ var subAll = Object.values(cart).reduce(function(t,v){ return t + v.price*v.count; }, 0);
+ var clientDisc = promoApplied ? 0 : Math.max(0, subAll - CHECKOUT_BASE_TOTAL);
+ var promoCode = promoApplied ? promoApplied.code : '';
  consumeLoyaltyCoupon();
  var items = Object.values(cart).map(function(v) { return { name: v.name, price: v.price, qty: v.count }; });
  if (TIP_PERCENT > 0) {
@@ -3018,13 +3089,15 @@ function submitOrder() {
  customerEmail: getF('fEmail'),
  address: fullAddress(),
  orderRef: orderRef,
- orderNote: getF('fRef')
+ orderNote: getF('fRef'),
+ couponCode: promoCode,
+ clientDiscount: clientDisc
  })
  }).then(function(res) { return res.json(); }).then(function(data) {
  if (data.url) {
  window.location.href = data.url;
  } else {
- showToast('No se pudo iniciar el pago. Intenta de nuevo.');
+ showToast(data.error && /cup/i.test(data.error) ? data.error : 'No se pudo iniciar el pago. Intenta de nuevo.');
  document.getElementById('btnPay').disabled = false;
  document.getElementById('btnPay').textContent = 'Confirmar y pagar';
  }
@@ -3247,6 +3320,7 @@ function renderLoyaltyWidget(count) {
 }
 
 function getLoyaltyDiscount(cartItems) {
+ if (promoApplied) return 0;
  if (!loyaltyCoupon || Date.now() > loyaltyCoupon.expiry) { loyaltyCoupon = null; return 0; }
  var frozenSub = cartItems.reduce(function(s, kv) { return isFrozenPackId(kv[0]) ? s + kv[1].price*kv[1].count : s; }, 0);
  return Math.round(frozenSub * loyaltyCoupon.pct);
