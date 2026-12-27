@@ -2312,6 +2312,9 @@ function goSec(sec) {
   if (sec === 'grazing') initGrazing();
   if (sec === 'membresia') initMembresia();
   if (sec === 'eventos') initEventos();
+  // Siempre mostrar la sección desde arriba
+  try { window.scrollTo({top:0, left:0, behavior:'instant'}); } catch(e) { window.scrollTo(0,0); }
+  document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
 }
 
 function goHome() { goSec('home'); }
