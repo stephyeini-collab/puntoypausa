@@ -1574,7 +1574,7 @@ td{padding:9px 12px;vertical-align:middle}
  <div class="field"><label>Nombre completo <span class="req">*</span></label><input type="text" id="fNombre" placeholder="Como aparece en tu identificacion"></div>
  <div class="field"><label>Teléfono celular <span class="req">*</span></label><input type="tel" id="fTel" placeholder="55 1234 5678" inputmode="numeric"><div class="field-hint">El repartidor te llama si no encuentra el domicilio</div></div>
  <div class="field"><label>Correo electrónico <span class="req">*</span></label><input type="email" id="fEmail" placeholder="tucorreo@ejemplo.com"><div class="field-hint">Te enviamos la confirmación de tu pedido</div></div>
- <div class="field"><label>Fecha de cumpleaños <span class="opt">(opciónal &mdash; te mandamos un cupón de regalo)</span></label><input type="date" id="fBday" style="color-scheme:dark"><div class="field-hint">Solo día y mes &mdash; nunca compartimos tu información</div></div>
+ <div class="field"><label>Fecha de cumpleaños <span class="opt">(opcional &mdash; te mandamos un cupón de regalo)</span></label><input type="hidden" id="fBday"><div class="field-row"><select id="fBdayD" onchange="syncBday()" aria-label="Día"><option value="">Día</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><select id="fBdayM" onchange="syncBday()" aria-label="Mes"><option value="">Mes</option><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></div><div class="field-hint">Solo día y mes &mdash; nunca compartimos tu información</div></div>
  </div>
  <div class="fg">
  <div class="fg-title"> Dirección de entrega</div>
@@ -2908,7 +2908,7 @@ function loadSavedData() {
  var d = JSON.parse(localStorage.getItem(STORE) || '{}');
  if (!d.nombre) return;
  setF('fNombre', d.nombre); setF('fTel', d.tel); setF('fEmail', d.email);
- setF('fBday', d.bday || ''); setF('fCalle', d.calle || ''); setF('fNumExt', d.numExt || ''); setF('fNumInt', d.numInt || ''); setF('fRef', d.ref || '');
+ setF('fBday', d.bday || ''); loadBday(); setF('fCalle', d.calle || ''); setF('fNumExt', d.numExt || ''); setF('fNumInt', d.numInt || ''); setF('fRef', d.ref || '');
  if (d.cp) { setF('fCP', d.cp); onCPInput(d.cp, d.colonia); }
  saveDataOn = true; document.getElementById('saveTrack').classList.add('on');
  var banner = document.getElementById('returningBanner');
@@ -2917,6 +2917,8 @@ function loadSavedData() {
  } catch(e) {}
 }
 
+function syncBday(){ var d=document.getElementById('fBdayD').value, m=document.getElementById('fBdayM').value; document.getElementById('fBday').value = (d&&m) ? ('2000-'+m+'-'+d) : ''; }
+function loadBday(){ var v=(document.getElementById('fBday')||{}).value||''; var p=v.split('-'); var D=document.getElementById('fBdayD'), M=document.getElementById('fBdayM'); if(!D||!M) return; if(p.length===3){ D.value=p[2]; M.value=p[1]; } else { D.value=''; M.value=''; } }
 function setF(id, val) { var el = document.getElementById(id); if (el) el.value = val; }
 function getF(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
