@@ -20,6 +20,7 @@ exports.handler = async function (event) {
     const orderNote = body.orderNote || '';
     const customerEmail = body.customerEmail || '';
     const address = body.address || '';
+    const dietary = String(body.dietary || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 300);
 
     // Número de confirmación: lo genera la página; si viene mal o vacío, lo generamos aquí.
     let orderRef = String(body.orderRef || '');
@@ -36,11 +37,13 @@ exports.handler = async function (event) {
       return { statusCode: 400, body: JSON.stringify({ error: 'El carrito está vacío.' }) };
     }
 
+    const noteOf = function (it) { return String((it && it.note) || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 150); };
     const line_items = items.map(function (it) {
+      const n = noteOf(it);
       return {
         price_data: {
           currency: 'mxn',
-          product_data: { name: it.name },
+          product_data: n ? { name: it.name, description: 'Nota: ' + n } : { name: it.name },
           unit_amount: Math.round(it.price * 100), // Stripe usa centavos
         },
         quantity: it.qty || 1,
@@ -79,6 +82,17 @@ exports.handler = async function (event) {
       }
     }
 
+    // Notas por platillo: viajan en la metadata de Stripe (cada valor admite 500 caracteres)
+    const noteLines = items.filter(function (it) { return noteOf(it); })
+      .map(function (it) { return String(it.name).slice(0, 60) + '||' + noteOf(it); });
+    const noteChunks = ['', '', ''];
+    let ci = 0;
+    noteLines.forEach(function (l) {
+      if (noteChunks[ci] && (noteChunks[ci] + '\n' + l).length > 480) ci++;
+      if (ci > 2) return;
+      noteChunks[ci] = noteChunks[ci] ? noteChunks[ci] + '\n' + l : l.slice(0, 480);
+    });
+
     const siteUrl = process.env.SITE_URL || 'https://TU-SITIO.netlify.app';
 
     const session = await stripe.checkout.sessions.create({
@@ -97,6 +111,10 @@ exports.handler = async function (event) {
         customerEmail: customerEmail,
         address: address.slice(0, 450),
         orderNote: orderNote.slice(0, 450),
+        dietary: dietary,
+        itemNotes: noteChunks[0],
+        itemNotes2: noteChunks[1],
+        itemNotes3: noteChunks[2],
         coupon: couponMeta,
       },
       payment_intent_data: {

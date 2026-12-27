@@ -223,6 +223,9 @@ td{padding:9px 12px;vertical-align:middle}
 .opt{color:var(--muted);font-size:11px}
 .field input,.field select,.field textarea{width:100%;background:var(--s2);border:.5px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-size:14px;font-family:system-ui,sans-serif}
 .field select{appearance:none}
+.cs-row{display:flex;align-items:center;gap:8px}
+.cs-row select{flex:1;min-width:0;width:100%;text-overflow:ellipsis}
+@media(max-width:520px){.cs-row{flex-direction:column;align-items:stretch;gap:4px;margin-bottom:6px}}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--borderg)}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted)}
 .field input.err{border-color:#c0392b}
@@ -252,6 +255,17 @@ td{padding:9px 12px;vertical-align:middle}
 .pay-opt{background:var(--s2);border:.5px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .2s}
 .tip-btn{background:var(--s2);border:.5px solid var(--border);border-radius:8px;padding:12px 6px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
 .tip-btn.on{border-color:var(--gold);background:rgba(201,169,110,0.12);color:var(--gold)}
+.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.dchip{background:var(--s2);border:.5px solid var(--border);border-radius:20px;padding:9px 14px;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;transition:all .15s}
+.dchip.on{border-color:var(--gold);background:rgba(201,169,110,0.12);color:var(--gold)}
+.dchip.dchip-none{width:100%;text-align:left;border-radius:8px}
+.ci-note{margin-top:6px;font-size:11px;line-height:1.45}
+.ci-note-t{color:var(--gold)}
+.ci-note-b{background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer;padding:2px 0;font-family:inherit}
+.ci-note-f{display:flex;gap:6px;margin-top:6px}
+.ci-note-f input{flex:1;min-width:0;background:var(--s2);border:.5px solid var(--borderg);border-radius:8px;padding:8px 10px;color:var(--text);font-size:12px;font-family:inherit}
+.ci-note-f button{background:var(--gold);color:#0F0F0F;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+
 .pay-opt:hover{border-color:var(--borderg)}
 .pay-opt.on{border-color:var(--gold);background:rgba(201,169,110,0.08)}
 .pay-ico{font-size:26px;width:36px;text-align:center;flex-shrink:0}
@@ -330,6 +344,7 @@ td{padding:9px 12px;vertical-align:middle}
  <span class="logo-sub">Gourmet &middot; Est. 2019</span>
  </button>
  <div class="hdr-right">
+ <button class="btn-wa" id="btnAccount" onclick="openAccount()"></button>
  <button class="btn-wa" id="btnInstallApp" onclick="promptInstallApp()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span> Crear acceso directo</span></button>
  <button class="btn-wa" onclick="openWA()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.855L.057 23.926a.5.5 0 0 0 .611.611l6.071-1.471A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.536-5.197-1.464l-.373-.22-3.865.937.937-3.865-.22-.373A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg><span> Atención a clientes</span></button>
  <button class="btn-cart" onclick="showCart()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span> Carrito</span> <span class="badge" id="cartCount">0</span></button>
@@ -1313,8 +1328,8 @@ td{padding:9px 12px;vertical-align:middle}
 
       <div style="background:rgba(201,169,110,0.08);border:.5px solid var(--borderg);border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--muted);line-height:1.9">
         <b style="color:var(--gold)">¿Cómo funciona?</b> Primero creas tu membresía eligiendo tu frecuencia (semanal, quincenal o mensual). Una vez activa, cada semana entras a elegir tu menú del catálogo con 10% de descuento aplicado. <b style="color:var(--text)">El cobro se hace por separado en cada entrega</b>, no es un pago único.<br><br>
-        <span style="display:inline-block;background:rgba(201,169,110,0.15);border:.5px solid var(--gold);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold);font-weight:600">⏳ Compromiso mínimo: 6 meses</span>
-        <span style="display:block;margin-top:8px">Para poder ofrecerte el 10% de descuento, la membresía requiere una permanencia mínima de 6 meses antes de poder cancelarla.</span>
+        <span style="display:inline-block;background:rgba(201,169,110,0.15);border:.5px solid var(--gold);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold);font-weight:600">Compromiso mínimo: 3 meses</span>
+        <span style="display:block;margin-top:8px">Para poder ofrecerte el 10% de descuento, la membresía requiere una permanencia mínima de 3 meses antes de poder cancelarla.</span>
       </div>
 
       <div style="background:rgba(201,169,110,0.08);border:.5px solid var(--borderg);border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--muted);line-height:1.9">
@@ -1350,7 +1365,7 @@ td{padding:9px 12px;vertical-align:middle}
       <div style="border:.5px solid var(--borderg);border-radius:var(--r);padding:16px 18px;margin-bottom:20px;background:rgba(201,169,110,0.05)">
         <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;cursor:pointer">
           <input type="checkbox" id="mbAceptaCompromiso" style="margin-top:2px;accent-color:var(--gold);width:16px;height:16px;flex-shrink:0" onchange="toggleMbConfirmBtn(this.checked)">
-          <span style="font-size:11px;color:var(--muted);line-height:1.5">Entiendo que esta membresía tiene una <b style="color:var(--text)">permanencia mínima de 6 meses</b>, que el <b style="color:var(--text)">cargo automático se realiza los martes</b> (semanal, quincenal o mensual según mi frecuencia), y que <b style="color:var(--text)">si el cargo es rechazado no se realizará la entrega</b> de mis alimentos esa semana.</span>
+          <span style="font-size:11px;color:var(--muted);line-height:1.5">Entiendo que esta membresía tiene una <b style="color:var(--text)">permanencia mínima de 3 meses</b>, que el <b style="color:var(--text)">cargo automático se realiza los martes</b> (semanal, quincenal o mensual según mi frecuencia), y que <b style="color:var(--text)">si el cargo es rechazado no se realizará la entrega</b> de mis alimentos esa semana.</span>
         </label>
         <button class="btn-primary" id="mbConfirmBtn" disabled style="width:100%;display:block;text-align:center;padding:13px 20px;font-size:14px;font-weight:700;border:none;border-radius:8px;cursor:pointer;background:var(--gold);color:#0F0F0F;opacity:.5" onclick="crearMembresiaWA()">Crear mi membresía</button>
       </div>
@@ -1421,14 +1436,13 @@ td{padding:9px 12px;vertical-align:middle}
         <option value="">-- Selecciona --</option>
         <option value="G01 - Adquisición de mercancías">G01 - Adquisición de mercancías</option>
         <option value="G03 - Gastos en general">G03 - Gastos en general</option>
-        <option value="P01 - Por definir">P01 - Por definir</option>
       </select>
     </div>
     <div class="field"><label>Régimen fiscal <span class="opt">(opcional)</span></label><input type="text" id="fxRegimen" placeholder="Ej. Régimen General de Ley Personas Morales"></div>
     <div class="field"><label>Código postal fiscal <span class="req">*</span></label><input type="text" id="fxCp" placeholder="00000" maxlength="5" inputmode="numeric"></div>
     <div class="field"><label>Correo para envío de factura <span class="req">*</span></label><input type="email" id="fxEmail" placeholder="tucorreo@ejemplo.com"></div>
     <div class="field"><label>Fecha de compra <span class="req">*</span></label><input type="date" id="fxFecha" style="color-scheme:dark"></div>
-    <div class="field"><label>Monto y/o número de pedido <span class="opt">(opcional, nos ayuda a ubicarlo más rápido)</span></label><input type="text" id="fxRef" placeholder="Ej. $890, pedido del jueves"></div>
+    <div class="field"><label>Monto y número de pedido</label><input type="text" id="fxRef" placeholder="Ej. $890 · PP-261227-AB3D"></div>
 
     <button class="btn-primary" style="width:100%;display:block;text-align:center;padding:13px 20px;font-size:14px;font-weight:700;border:none;border-radius:8px;cursor:pointer;background:var(--gold);color:#0F0F0F;margin-top:8px" onclick="solicitarFactura()">Solicitar factura</button>
 
@@ -1550,6 +1564,15 @@ td{padding:9px 12px;vertical-align:middle}
 </div>
 
 <!-- CHECKOUT MODAL -->
+<div class="modal-ov" id="accOv" style="z-index:450">
+ <div class="modal">
+ <div class="modal-hdr">
+ <div><div class="modal-step">Punto &amp; Pausa</div><h2 id="accTitle">Entrar</h2></div>
+ <button onclick="closeAccount()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px">&#x2715;</button>
+ </div>
+ <div class="modal-body" id="accBody"></div>
+ </div>
+</div>
 <div class="modal-ov" id="checkoutOv">
  <div class="modal">
 
@@ -1569,12 +1592,13 @@ td{padding:9px 12px;vertical-align:middle}
  <div id="modalItems"></div>
  <div class="order-sum-total"><span style="font-size:12px;color:var(--muted)">Total sin envío</span><span style="font-family:var(--serif);font-size:18px;color:var(--gold)" id="modalTot">$0</span></div>
  </div>
+ <div id="accHint" style="margin:0 0 14px;padding:12px 14px;background:var(--s2);border:.5px solid var(--borderg);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.6">¿Ya tienes cuenta? Entra para llenar tus datos solo y ver tus pedidos. <button type="button" onclick="openAccount()" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:12px;text-decoration:underline;padding:0">Entrar o crear cuenta</button></div>
  <div class="fg">
  <div class="fg-title"> Quien recibe</div>
  <div class="field"><label>Nombre completo <span class="req">*</span></label><input type="text" id="fNombre" placeholder="Como aparece en tu identificacion"></div>
  <div class="field"><label>Teléfono celular <span class="req">*</span></label><input type="tel" id="fTel" placeholder="55 1234 5678" inputmode="numeric"><div class="field-hint">El repartidor te llama si no encuentra el domicilio</div></div>
  <div class="field"><label>Correo electrónico <span class="req">*</span></label><input type="email" id="fEmail" placeholder="tucorreo@ejemplo.com"><div class="field-hint">Te enviamos la confirmación de tu pedido</div></div>
- <div class="field"><label>Fecha de cumpleaños <span class="opt">(opciónal &mdash; te mandamos un cupón de regalo)</span></label><input type="date" id="fBday" style="color-scheme:dark"><div class="field-hint">Solo día y mes &mdash; nunca compartimos tu información</div></div>
+ <div class="field"><label>Fecha de cumpleaños <span class="opt">(opcional &mdash; te mandamos un cupón de regalo)</span></label><input type="hidden" id="fBday"><div class="field-row"><select id="fBdayD" onchange="syncBday()" aria-label="Día"><option value="">Día</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><select id="fBdayM" onchange="syncBday()" aria-label="Mes"><option value="">Mes</option><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></div><div class="field-hint">Solo día y mes &mdash; nunca compartimos tu información</div></div>
  </div>
  <div class="fg">
  <div class="fg-title"> Dirección de entrega</div>
@@ -1603,7 +1627,14 @@ td{padding:9px 12px;vertical-align:middle}
  </div>
  <div class="field"><label>Referencias <span class="opt">(recomendado)</span></label><textarea id="fRef" placeholder="Fachada gris con porton negro, frente al parque..."></textarea></div>
  </div>
- <div class="fg">
+<div class="fg" id="dietSec">
+ <div class="fg-title">Alergias y especificaciones <span class="req">*</span></div>
+ <div class="field-hint" style="margin:-4px 0 12px">Aplica a todo tu pedido. Elige una opción.</div>
+ <div class="dchips" id="dChips"></div>
+ <div class="field" style="margin-top:14px"><label>Otras alergias o indicaciones <span class="opt">(opcional)</span></label><textarea id="fDiet" maxlength="300" placeholder="Ej. alergia a la nuez, carne bien cocida, sin cebolla..." oninput="dietTxtChanged('dChips')"></textarea></div>
+ <div class="field-hint">Cocinamos en una cocina donde también se manejan gluten, lácteos y nueces. Te confirmaremos por WhatsApp si podemos cumplir tu solicitud.</div>
+ </div>
+  <div class="fg">
  <div class="fg-title"> Guardar mis datos</div>
  <div class="toggle-wrap" onclick="toggleSave()">
  <div class="toggle-track" id="saveTrack"><div class="toggle-thumb"></div></div>
@@ -1617,7 +1648,7 @@ td{padding:9px 12px;vertical-align:middle}
    <div style="font-size:12px;color:var(--muted);line-height:1.6">Acepto los <button onclick="openTerms(event)" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:12px;text-decoration:underline;padding:0">terminos y condiciones</button>, incluyendo la politica de devoluciones y cancelaciones.</div>
  </div>
  <button class="btn-primary" id="btnContinuar" onclick="goStep2()" disabled style="opacity:.5">Continuar al pago &rarr;</button>
- <button class="btn-sec" onclick="closeCheckout()">Cancelar</button>
+ <button class="btn-sec" onclick="backToCart()">&larr; Volver al carrito</button>
  </div>
  </div>
 
@@ -1671,13 +1702,15 @@ td{padding:9px 12px;vertical-align:middle}
  <div class="transfer-row"><span>Banco</span><span>BBVA</span></div>
  <div class="transfer-row"><span>CLABE</span><span style="font-family:monospace">036180500570867552</span></div>
  <div class="transfer-row"><span>Titular</span><span>Stephany Shulamit Eini Calder&oacute;n</span></div>
- <div style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">Envianos tu comprobante por WhatsApp y confirmamos tu pedido en minutos.</div>
+ <div style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">Al confirmar tu pedido podrás adjuntar aquí mismo tu comprobante de pago. Cuando el pago quede reflejado, procedemos a la entrega.</div>
  </div>
  </div>
  </div>
  <div class="modal-foot">
  <button class="btn-primary" id="btnPay" onclick="submitOrder()" disabled>Confirmar y pagar</button>
- <button class="btn-sec" onclick="goStep1()"> Regresar</button>
+ <div id="payNote" style="font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin:10px 0 4px">Pasarás a la página segura de Stripe. Si quieres cambiar algo, toca la flecha &larr; de esa página y regresas aquí sin perder tu pedido.</div>
+ <button class="btn-sec" onclick="goStep1()">&larr; Regresar a mis datos</button>
+ <button class="btn-sec" style="margin-top:8px" onclick="backToCart()">&larr; Volver al carrito</button>
  </div>
  </div>
 
@@ -1686,6 +1719,23 @@ td{padding:9px 12px;vertical-align:middle}
  <div class="success-ico"></div>
  <div class="success-h">Pedido confirmado</div>
  <div class="success-p" id="successMsg"></div>
+ <div id="transferData" style="display:none;max-width:340px;margin:0 auto 14px;text-align:left;background:var(--s2);border:.5px solid var(--borderg);border-radius:12px;padding:16px 18px">
+   <div style="font-size:14px;color:var(--text);font-weight:600;margin-bottom:6px">Datos para tu transferencia</div>
+   <div class="transfer-row"><span>Banco</span><span>BBVA</span></div>
+   <div class="transfer-row"><span>CLABE</span><span style="font-family:monospace">036180500570867552</span></div>
+   <div class="transfer-row"><span>Titular</span><span>Stephany Shulamit Eini Calder&oacute;n</span></div>
+   <div class="transfer-row"><span>Monto</span><span style="color:var(--gold);font-weight:600" id="tdTotal"></span></div>
+   <div class="transfer-row"><span>Concepto</span><span style="font-family:monospace" id="tdRef"></span></div>
+ </div>
+ <div id="receiptBox" style="display:none;max-width:340px;margin:0 auto 22px;text-align:left;background:var(--s2);border:.5px solid var(--borderg);border-radius:12px;padding:18px">
+   <div style="font-size:14px;color:var(--text);font-weight:600;margin-bottom:4px">Adjunta tu comprobante de pago</div>
+   <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px">Foto, captura o PDF de tu transferencia. Número de pedido: <b style="color:var(--gold)" id="rcptRef"></b></div>
+   <input type="file" id="rcptFile" accept="image/*,application/pdf" onchange="pickReceipt(this)" style="width:100%;font-size:13px;color:var(--muted);margin-bottom:10px">
+   <div id="rcptStatus" style="font-size:12px;color:var(--muted);min-height:18px;margin-bottom:8px"></div>
+   <button class="btn-primary" id="rcptBtn" onclick="sendReceipt()" disabled style="opacity:.5">Enviar comprobante</button>
+   <button class="btn-sec" style="margin-top:8px" onclick="receiptWA()">Prefiero enviarlo por WhatsApp</button>
+ </div>
+ <div id="receiptDone" style="display:none;max-width:340px;margin:0 auto 22px;font-size:14px;line-height:1.7;color:var(--text);border:.5px solid var(--gold);border-radius:12px;padding:18px">Recibimos tu comprobante. En cuanto el pago quede reflejado en nuestra cuenta, procederemos a la entrega.</div>
  <div id="lbDateSection" style="display:none;margin-bottom:20px">
    <div style="font-size:14px;color:var(--text);margin-bottom:10px;font-weight:600">Elige la fecha de entrega de tu Lunch Box</div>
    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Solo días hábiles, a partir de 3 días hábiles después de tu pedido.</div>
@@ -2042,6 +2092,9 @@ var cart = {};
 var lbMode = 'adult';
 var lbSel = {prot:null,cer:null,veg:null};
 var lbN = 0;
+var LB_PRICES = {adult:320, kids:280};
+// Cambia este valor cada vez que cambien los precios de Shabbat Pack o Tables & Boards
+var PRICES_VERSION = '2026-12-26';
 var ctCat = 'esencial';
 var ctSel = {prot:[],cer:[],verd:[],ensal:[],bot:[]};
 var sqty = {}; SVCS.forEach(function(s) { sqty[s.k] = 0; });
@@ -2277,6 +2330,9 @@ function goSec(sec) {
   if (sec === 'grazing') initGrazing();
   if (sec === 'membresia') initMembresia();
   if (sec === 'eventos') initEventos();
+  // Siempre mostrar la sección desde arriba
+  try { window.scrollTo({top:0, left:0, behavior:'instant'}); } catch(e) { window.scrollTo(0,0); }
+  document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
 }
 
 function goHome() { goSec('home'); }
@@ -2392,7 +2448,7 @@ function switchLB(mode, el) {
  lbMode = mode;
  document.querySelectorAll('.lb-tab').forEach(function(t) { t.classList.remove('on'); });
  el.classList.add('on');
- document.getElementById('lbPrice').textContent = mode === 'adult' ? '$320' : '$280';
+ document.getElementById('lbPrice').textContent = '$' + LB_PRICES[mode === 'adult' ? 'adult' : 'kids'];
  lbSel = {prot:null, cer:null, veg:null};
  document.getElementById('selProt').textContent = '—';
  document.getElementById('selCer').textContent = '—';
@@ -2405,7 +2461,7 @@ function switchLB(mode, el) {
 document.getElementById('lbAddBtn').addEventListener('click', function() {
  if (!lbSel || !lbSel.prot || !lbSel.cer || !lbSel.veg) return;
  lbN++;
- var price = lbMode === 'adult' ? 320 : 280;
+ var price = LB_PRICES[lbMode === 'adult' ? 'adult' : 'kids'];
  var label = lbMode === 'adult' ? 'Lunch Box' : 'Kids Box';
  addCart('lb' + lbN, label + ': ' + (lbSel ? lbSel.prot : '') + ' + ' + (lbSel ? lbSel.cer : '') + ' + ' + (lbSel ? lbSel.veg : ''), price, '1 box');
  lbSel = {prot:null, cer:null, veg:null};
@@ -2787,7 +2843,79 @@ function getCouponDiscount(subtotal) {
  return subtotal >= COUPON_MIN ? Math.round(subtotal * 0.1) : 0;
 }
 
+var _cartLoaded = false;
+function saveCart() {
+ if (!_cartLoaded || _orderDone) return;
+ try {
+ if (Object.keys(cart).length) localStorage.setItem('pyp_cart', JSON.stringify({ts: Date.now(), ver: PRICES_VERSION, items: cart}));
+ else localStorage.removeItem('pyp_cart');
+ } catch(e) {}
+}
+function catalogMap() {
+ var m = {}, grp = {};
+ PRODUCTS.forEach(function(p) { (grp[p.s] = grp[p.s] || []).push(p); });
+ Object.keys(grp).forEach(function(sec) {
+ grp[sec].forEach(function(p, i) { m[p.n] = {id:'p' + p.s.slice(0,3) + i, price:p.p || 0, qty:p.q}; });
+ });
+ document.querySelectorAll('.qs-add-btn[onclick]').forEach(function(b) {
+ var mt = (b.getAttribute('onclick') || '').match(/addCart\('([^']*)','((?:[^'\\]|\\.)*)',(\d+(?:\.\d+)?),'([^']*)'\)/);
+ if (mt) m[mt[2].replace(/\\'/g, "'")] = {id:mt[1], price:Number(mt[3]), qty:mt[4]};
+ });
+ return m;
+}
+function showCartChanges(changed, removed) {
+ var esc = function(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+ var rows = '';
+ changed.forEach(function(c) {
+ rows += '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:.5px solid rgba(255,255,255,.08);text-align:left;font-size:13px"><span style="color:#F2EFE6">' + esc(c.name) + '</span><span style="white-space:nowrap"><span style="color:#888780;text-decoration:line-through">' + fmt(c.old) + '</span> <span style="color:#E8C98A;font-weight:600">&rarr; ' + fmt(c.now) + '</span></span></div>';
+ });
+ var rem = '';
+ if (removed.length) {
+ rem = '<div style="margin-top:14px;font-size:13px;color:#B5B2A8;text-align:left;line-height:1.6">Quitamos de tu carrito, porque ya no están disponibles o cambiaron de precio:<br>' + removed.map(function(n) { return '&bull; ' + esc(n); }).join('<br>') + '<br>Puedes volver a agregarlos.</div>';
+ }
+ var ov = document.createElement('div');
+ ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto';
+ ov.innerHTML = '<div style="background:#1A1A1A;border:.5px solid #C9A96E;border-radius:14px;max-width:420px;width:100%;padding:28px 24px;text-align:center;margin:auto">' +
+ '<div style="font-family:Georgia,serif;font-size:21px;color:#E8C98A;margin-bottom:10px">Actualizamos tu carrito</div>' +
+ (changed.length ? '<div style="font-size:13px;line-height:1.6;color:#B5B2A8;margin-bottom:10px">El precio cambió en estos productos. Ya quedó actualizado en tu carrito:</div>' + rows : '') +
+ rem +
+ '<button type="button" style="width:100%;padding:13px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;margin-top:20px;font-family:inherit;background:#C9A96E;color:#0F0F0F;border:none">Entendido</button></div>';
+ ov.querySelector('button').onclick = function() { ov.remove(); };
+ document.body.appendChild(ov);
+}
+function loadCart() {
+ var changed = [], removed = [];
+ try {
+ var o = JSON.parse(localStorage.getItem('pyp_cart') || 'null');
+ if (o && o.items && (Date.now() - o.ts) < 30*24*3600*1000) {
+ var cat = catalogMap(), out = {};
+ Object.keys(o.items).forEach(function(k) {
+ var v = o.items[k];
+ if (!v || typeof v.name !== 'string' || !isFinite(v.price) || !(v.count > 0)) return;
+ var cnt = Math.floor(v.count), price = Number(v.price), id = k, qty = v.qty;
+ if (cat[v.name]) { // producto del catálogo: precio y datos actuales
+ var c = cat[v.name]; id = c.id; qty = c.qty;
+ if (c.price !== price) { changed.push({name:v.name, old:price, now:c.price}); price = c.price; }
+ } else if (/^qs[A-Z]/.test(k) || /^p[A-Za-z]{3}\d+$/.test(k)) { // ya no existe en el catálogo
+ removed.push(v.name); return;
+ } else if (/^lb\d+$/.test(k)) { // Lunch Box / Kids Box
+ var np = LB_PRICES[/^Kids/.test(v.name) ? 'kids' : 'adult'];
+ if (np !== price) { changed.push({name:v.name.split(':')[0], old:price, now:np}); price = np; }
+ var n = parseInt(k.slice(2), 10); if (n > lbN) lbN = n;
+ } else if (o.ver !== PRICES_VERSION) { // Shabbat Pack / Tables & Boards con precios viejos
+ removed.push(v.name.split(':')[0]); return;
+ }
+ if (out[id]) out[id].count += cnt;
+ else { out[id] = {name:v.name, price:price, qty:qty, count:cnt}; if (typeof v.note === 'string' && v.note.trim()) out[id].note = v.note.trim().slice(0, 150); }
+ });
+ cart = out;
+ }
+ } catch(e) {}
+ _cartLoaded = true;
+ if (changed.length || removed.length) setTimeout(function() { showCartChanges(changed, removed); }, 700);
+}
 function renderCart() {
+ saveCart();
  var items = Object.entries(cart);
  var sub = items.reduce(function(s,kv){return s+kv[1].price*kv[1].count;}, 0);
  var disc = getCouponDiscount(sub);
@@ -2830,12 +2958,14 @@ function renderCart() {
  var div = document.createElement('div');
  div.className = 'ci';
  div.innerHTML =
- '<div class="ci-info"><div class="ci-name">' + v.name + '</div><div class="ci-qty">' + v.qty + '</div></div>' +
+ '<div class="ci-info"><div class="ci-name">' + v.name + '</div><div class="ci-qty">' + v.qty + '</div>' +
+ '<div class="ci-note" id="cin-' + id + '">' + (v.note ? '<span class="ci-note-t">Nota: ' + escHtml(v.note) + '</span> <button type="button" class="ci-note-b">Editar</button>' : '<button type="button" class="ci-note-b">Agregar nota</button>') + '</div></div>' +
  '<div class="ci-right"><div class="ci-ctrl">' +
  '<button class="q-btn" data-id="' + id + '" data-a="r">−</button>' +
  '<span class="q-num">' + v.count + '</span>' +
  '<button class="q-btn" data-id="' + id + '" data-a="a">+</button>' +
  '</div><div class="ci-price">' + fmt(v.price * v.count) + '</div></div>';
+ var nb = div.querySelector('.ci-note-b'); if (nb) nb.addEventListener('click', function() { noteEdit(id); });
  div.querySelectorAll('.q-btn').forEach(function(btn) {
  btn.addEventListener('click', function() {
  if (btn.dataset.a === 'r') removeCart(btn.dataset.id);
@@ -2844,6 +2974,69 @@ function renderCart() {
  });
  body.appendChild(div);
  });
+}
+
+
+// ============================================================
+// ALERGIAS Y ESPECIFICACIONES
+// ============================================================
+var DIET_TAGS = ['Sin gluten','Sin lácteos','Sin nueces ni cacahuate','Sin huevo','Sin mariscos','Sin cerdo','Vegetariano'];
+function escHtml(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function dietBuild(id, withNone) {
+ var el = document.getElementById(id); if (!el) return;
+ var h = withNone ? '<button type="button" class="dchip dchip-none" onclick="dietNone(this)">Sin alergias ni restricciones</button>' : '';
+ DIET_TAGS.forEach(function(t) { h += '<button type="button" class="dchip" data-d="' + escHtml(t) + '" onclick="dietTog(this)">' + escHtml(t) + '</button>'; });
+ el.innerHTML = h;
+}
+function dietTog(b) {
+ b.classList.toggle('on');
+ var n = b.parentNode.querySelector('.dchip-none'); if (n && b.classList.contains('on')) n.classList.remove('on');
+}
+function dietNone(b) {
+ var on = !b.classList.contains('on');
+ b.classList.toggle('on', on);
+ if (on) {
+ b.parentNode.querySelectorAll('.dchip[data-d]').forEach(function(c) { c.classList.remove('on'); });
+ var t = document.getElementById('fDiet'); if (t) t.value = '';
+ }
+}
+function dietTxtChanged(boxId) {
+ var box = document.getElementById(boxId), t = document.getElementById('fDiet');
+ var n = box && box.querySelector('.dchip-none');
+ if (n && t && t.value.trim()) n.classList.remove('on');
+}
+function dietTags(boxId) {
+ var box = document.getElementById(boxId); if (!box) return [];
+ return Array.prototype.map.call(box.querySelectorAll('.dchip.on[data-d]'), function(c) { return c.getAttribute('data-d'); });
+}
+function dietSetTags(boxId, tags) {
+ var box = document.getElementById(boxId); if (!box) return;
+ box.querySelectorAll('.dchip').forEach(function(c) { c.classList.toggle('on', !!c.getAttribute('data-d') && (tags || []).indexOf(c.getAttribute('data-d')) >= 0); });
+}
+function dietNoneOn() { var n = document.querySelector('#dChips .dchip-none'); return !!(n && n.classList.contains('on')); }
+function dietOK() { return dietNoneOn() || dietTags('dChips').length > 0 || !!getF('fDiet'); }
+// Texto que viaja con el pedido. "Ninguna" si el cliente confirmó que no tiene alergias.
+function dietaryText() {
+ var tags = dietTags('dChips'), txt = getF('fDiet');
+ if (!tags.length && !txt) return dietNoneOn() ? 'Ninguna' : '';
+ return (tags.join(', ') + (txt ? (tags.length ? '. ' : '') + 'Otras: ' + txt : '')).slice(0, 300);
+}
+function dietSet(tags, txt) {
+ dietSetTags('dChips', tags); setF('fDiet', txt || '');
+ var n = document.querySelector('#dChips .dchip-none'); if (n) n.classList.toggle('on', false);
+}
+// Notas por platillo en el carrito
+function noteEdit(id) {
+ var el = document.getElementById('cin-' + id); if (!el || !cart[id]) return;
+ el.innerHTML = '<div class="ci-note-f"><input type="text" maxlength="150" value="' + escHtml(cart[id].note || '') + '" placeholder="Ej. carne bien cocida, sin cebolla"><button type="button">Guardar</button></div>';
+ var inp = el.querySelector('input'), btn = el.querySelector('button');
+ var done = function() { if (!cart[id]) return; var v = inp.value.trim().slice(0, 150); if (v) cart[id].note = v; else delete cart[id].note; renderCart(); };
+ btn.onclick = done;
+ inp.onkeydown = function(e) { if (e.key === 'Enter') { e.preventDefault(); done(); } };
+ inp.focus();
+}
+function noteItems(list) {
+ return list.map(function(v) { var o = { name: v.name, price: v.price, qty: v.count }; if (v.note) o.note = v.note; return o; });
 }
 
 function showCart() {
@@ -2896,19 +3089,61 @@ function openCheckout() {
  document.getElementById('step2').style.display = 'none';
  document.getElementById('successScreen').classList.remove('on');
  termsAccepted = false; var chk2=document.getElementById('termsCheck'); var btn2=document.getElementById('btnContinuar'); if(chk2){chk2.style.background='';chk2.style.borderColor='var(--muted)';chk2.textContent='';} if(btn2){btn2.disabled=true;btn2.style.opacity='.5';} document.getElementById('checkoutOv').classList.add('on');
+ try { history.pushState({pp:1}, ''); } catch(e) {}
  document.getElementById('cartPanel').classList.remove('on');
  document.getElementById('overlay').classList.remove('on');
  loadSavedData();
+ applyAccountToCheckout();
 }
 
-function closeCheckout() { document.getElementById('checkoutOv').classList.remove('on'); }
+var _orderDone = false;
+function closeCheckout() {
+ document.getElementById('checkoutOv').classList.remove('on');
+ if (_orderDone) { _orderDone = false; cart = {}; renderCart(); dietSet([], ''); }
+}
+function backToCart() {
+ closeCheckout();
+ var cp = document.getElementById('cartPanel');
+ if (cp && !cp.classList.contains('on')) showCart();
+}
+var DRAFT_IDS = ['fNombre','fTel','fEmail','fBday','fCalle','fNumExt','fNumInt','fCP','fColonia','fRef'];
+function saveDraft() {
+ try { var d = {}; DRAFT_IDS.forEach(function(id) { d[id] = getF(id); }); d.dTags = dietTags('dChips'); d.dTxt = getF('fDiet'); d.dNone = dietNoneOn(); localStorage.setItem('pp_draft', JSON.stringify(d)); } catch(e) {}
+}
+function resumeCheckout() {
+ if (!Object.keys(cart).length) return;
+ openCheckout();
+ try {
+ var d = JSON.parse(localStorage.getItem('pp_draft') || 'null');
+ if (d) {
+ DRAFT_IDS.forEach(function(id) { if (id !== 'fColonia') setF(id, d[id] || ''); });
+ loadBday();
+ dietSet(d.dTags || [], d.dTxt || ''); if (d.dNone) { var dn = document.querySelector('#dChips .dchip-none'); if (dn) dn.classList.add('on'); }
+ if (d.fCP) onCPInput(d.fCP, d.fColonia);
+ }
+ } catch(e) {}
+ document.getElementById('step1').style.display = 'none';
+ document.getElementById('step2').style.display = 'block';
+}
+// Botón "atrás" del celular dentro del proceso de pago
+window.addEventListener('popstate', function() {
+ var ov = document.getElementById('checkoutOv');
+ if (!ov || !ov.classList.contains('on')) return;
+ if (document.getElementById('step2').style.display === 'block') {
+ goStep1();
+ try { history.pushState({pp:1}, ''); } catch(e) {}
+ } else {
+ backToCart();
+ }
+});
 
 function loadSavedData() {
  try {
  var d = JSON.parse(localStorage.getItem(STORE) || '{}');
  if (!d.nombre) return;
  setF('fNombre', d.nombre); setF('fTel', d.tel); setF('fEmail', d.email);
- setF('fBday', d.bday || ''); setF('fCalle', d.calle || ''); setF('fNumExt', d.numExt || ''); setF('fNumInt', d.numInt || ''); setF('fRef', d.ref || '');
+ setF('fBday', d.bday || ''); loadBday(); setF('fCalle', d.calle || ''); setF('fNumExt', d.numExt || ''); setF('fNumInt', d.numInt || ''); setF('fRef', d.ref || '');
+ if (d.dietTags || d.dietTxt) dietSet(d.dietTags ? d.dietTags.split('|') : [], d.dietTxt || '');
  if (d.cp) { setF('fCP', d.cp); onCPInput(d.cp, d.colonia); }
  saveDataOn = true; document.getElementById('saveTrack').classList.add('on');
  var banner = document.getElementById('returningBanner');
@@ -2917,6 +3152,8 @@ function loadSavedData() {
  } catch(e) {}
 }
 
+function syncBday(){ var d=document.getElementById('fBdayD').value, m=document.getElementById('fBdayM').value; document.getElementById('fBday').value = (d&&m) ? ('2000-'+m+'-'+d) : ''; }
+function loadBday(){ var v=(document.getElementById('fBday')||{}).value||''; var p=v.split('-'); var D=document.getElementById('fBdayD'), M=document.getElementById('fBdayM'); if(!D||!M) return; if(p.length===3){ D.value=p[2]; M.value=p[1]; } else { D.value=''; M.value=''; } }
 function setF(id, val) { var el = document.getElementById(id); if (el) el.value = val; }
 function getF(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
@@ -3029,6 +3266,7 @@ function goStep2() {
  if (!el || !el.value.trim()) { if(el){el.classList.add('err');el.focus();} showToast(req[i].msg); return; }
  el.classList.remove('err');
  }
+ if (!dietOK()) { var ds = document.getElementById('dietSec'); if (ds) ds.scrollIntoView({block:'center'}); showToast('Indica si tienes alguna alergia, o elige "Sin alergias ni restricciones"'); return; }
  if (saveDataOn) saveData(false);
  document.getElementById('step1').style.display = 'none';
  document.getElementById('step2').style.display = 'block';
@@ -3048,6 +3286,8 @@ document.querySelectorAll('.pay-opt').forEach(function(opt) {
  document.getElementById('appleInfo').style.display = selPay === 'apple' ? 'block' : 'none';
  document.getElementById('transferInfo').style.display = selPay === 'transfer' ? 'block' : 'none';
  document.getElementById('btnPay').disabled = false;
+ document.getElementById('btnPay').textContent = selPay === 'transfer' ? 'Confirmar pedido' : 'Confirmar y pagar';
+ document.getElementById('payNote').style.display = selPay === 'transfer' ? 'none' : 'block';
  });
 });
 
@@ -3063,16 +3303,115 @@ function fullAddress() {
  ', Col. ' + getF('fColonia') + ', CP ' + getF('fCP') + ', ' + getF('fMun') + ', ' + getF('fEdo');
 }
 
+var _tOrder = null, _rcpt = null;
+function submitTransfer() {
+ var btn = document.getElementById('btnPay');
+ btn.disabled = true; btn.textContent = 'Registrando tu pedido...';
+ var orderRef = newOrderRef();
+ var subAll = Object.values(cart).reduce(function(t,v){ return t + v.price*v.count; }, 0);
+ var tipAmt = TIP_PERCENT > 0 ? Math.round(CHECKOUT_BASE_TOTAL * TIP_PERCENT / 100) : 0;
+ var total = CHECKOUT_BASE_TOTAL + tipAmt;
+ var payload = {
+ stage: 'order', orderRef: orderRef,
+ customerName: getF('fNombre'), customerPhone: getF('fTel'), customerEmail: getF('fEmail'),
+ address: fullAddress(), orderNote: getF('fRef'),
+ items: noteItems(Object.values(cart)), dietary: dietaryText(),
+ discount: Math.max(0, Math.round(subAll - CHECKOUT_BASE_TOTAL)), discountCode: promoApplied ? promoApplied.code : '',
+ tip: tipAmt, total: total
+ };
+ fetch('/.netlify/functions/transfer-order', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+ .then(function(r) { return r.json(); })
+ .then(function(d) {
+ if (!d.ok) throw new Error(d.error || 'error');
+ _tOrder = { ref: orderRef, name: payload.customerName, phone: payload.customerPhone, total: total };
+ completeTransfer(orderRef, total, tipAmt);
+ })
+ .catch(function() {
+ showToast('No pudimos registrar tu pedido. Revisa tu conexión e intenta de nuevo.');
+ btn.disabled = false; btn.textContent = 'Confirmar y pagar';
+ });
+}
+function completeTransfer(orderRef, total, tipAmt) {
+ saveData(true, true);
+ consumeLoyaltyCoupon();
+ checkLoyalty();
+ if (typeof pushLoyalty === 'function') pushLoyalty();
+ document.getElementById('step2').style.display = 'none';
+ var msg = 'Tu pedido quedó registrado con el número <b style="color:var(--gold)">' + orderRef + '</b>.<br><br>Transfiere <b style="color:var(--gold)">' + fmt(total) + '</b> a la cuenta de abajo y adjunta tu comprobante.<br><br>En cuanto el pago quede reflejado, procederemos a la entrega.';
+ if (tipAmt > 0) msg += '<br><br><span style="font-size:12px;color:var(--gold)">Incluye propina del ' + TIP_PERCENT + '% (' + fmt(tipAmt) + '). ¡Gracias!</span>';
+ document.getElementById('successMsg').innerHTML = msg;
+ document.getElementById('rcptRef').textContent = orderRef;
+ document.getElementById('tdTotal').textContent = fmt(total) + ' MXN'; document.getElementById('tdRef').textContent = orderRef;
+ document.getElementById('transferData').style.display = 'block';
+ document.querySelector('#successScreen .success-h').textContent = 'Pedido registrado';
+ document.getElementById('receiptBox').style.display = 'block';
+ document.getElementById('receiptDone').style.display = 'none';
+ document.getElementById('rcptFile').value = ''; document.getElementById('rcptStatus').textContent = '';
+ var rb = document.getElementById('rcptBtn'); rb.disabled = true; rb.style.opacity = '.5'; rb.textContent = 'Enviar comprobante';
+ _rcpt = null;
+ document.getElementById('successScreen').classList.add('on');
+ buildLBDatePicker();
+ _orderDone = true;
+ try { localStorage.removeItem('pyp_cart'); localStorage.removeItem('pp_draft'); } catch(e) {}
+}
+function rcptMsg(t, bad) { var el = document.getElementById('rcptStatus'); el.textContent = t; el.style.color = bad ? '#e07a6a' : 'var(--muted)'; }
+function pickReceipt(inp) {
+ var f = inp.files && inp.files[0];
+ _rcpt = null;
+ var rb = document.getElementById('rcptBtn'); rb.disabled = true; rb.style.opacity = '.5';
+ if (!f) { rcptMsg(''); return; }
+ var ready = function(data, type, name) { _rcpt = {name: name, type: type, data: data}; rb.disabled = false; rb.style.opacity = '1'; rcptMsg('Listo: ' + f.name); };
+ if (f.type === 'application/pdf') {
+ if (f.size > 3 * 1024 * 1024) { rcptMsg('El PDF pesa mucho (máx. 3 MB). Mándalo como foto o captura.', true); return; }
+ var fr = new FileReader();
+ fr.onload = function() { ready(String(fr.result).split(',')[1], 'application/pdf', f.name); };
+ fr.readAsDataURL(f);
+ } else if (/^image\//.test(f.type)) {
+ rcptMsg('Preparando imagen...');
+ var url = URL.createObjectURL(f), img = new Image();
+ img.onload = function() {
+ var max = 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+ var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+ var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+ URL.revokeObjectURL(url);
+ ready(c.toDataURL('image/jpeg', 0.82).split(',')[1], 'image/jpeg', 'comprobante.jpg');
+ };
+ img.onerror = function() { URL.revokeObjectURL(url); rcptMsg('No pudimos leer esa imagen. Prueba con una captura de pantalla o un PDF.', true); };
+ img.src = url;
+ } else { rcptMsg('Elige una foto, captura o PDF.', true); }
+}
+function sendReceipt() {
+ if (!_rcpt || !_tOrder) return;
+ var rb = document.getElementById('rcptBtn'); rb.disabled = true; rb.textContent = 'Enviando...';
+ fetch('/.netlify/functions/transfer-order', { method: 'POST', headers: {'Content-Type':'application/json'},
+ body: JSON.stringify({ stage: 'receipt', orderRef: _tOrder.ref, customerName: _tOrder.name, customerPhone: _tOrder.phone, total: _tOrder.total, file: _rcpt }) })
+ .then(function(r) { return r.json(); })
+ .then(function(d) {
+ if (!d.ok) throw new Error(d.error || 'error');
+ document.getElementById('receiptBox').style.display = 'none';
+ document.getElementById('receiptDone').style.display = 'block';
+ })
+ .catch(function() {
+ rcptMsg('No se pudo enviar. Intenta de nuevo o mándalo por WhatsApp.', true);
+ rb.disabled = false; rb.textContent = 'Enviar comprobante';
+ });
+}
+function receiptWA() {
+ var ref = _tOrder ? _tOrder.ref : '';
+ window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, hice mi pedido ' + ref + ' por transferencia. Te envío mi comprobante.'));
+}
 function submitOrder() {
+ if (selPay === 'transfer') { submitTransfer(); return; }
  if (selPay === 'card' || selPay === 'apple') {
  document.getElementById('btnPay').disabled = true;
  document.getElementById('btnPay').textContent = 'Conectando con Stripe...';
- saveData(false, true);
+ saveData(false, false);
+ saveDraft();
  var subAll = Object.values(cart).reduce(function(t,v){ return t + v.price*v.count; }, 0);
  var clientDisc = promoApplied ? 0 : Math.max(0, subAll - CHECKOUT_BASE_TOTAL);
  var promoCode = promoApplied ? promoApplied.code : '';
- consumeLoyaltyCoupon();
- var items = Object.values(cart).map(function(v) { return { name: v.name, price: v.price, qty: v.count }; });
+ try { localStorage.setItem('pp_pending', JSON.stringify({code: appliedLoyaltyCode || '', frozen: Object.keys(cart).some(function(id) { return isFrozenPackId(id); })})); } catch(e) {}
+ var items = noteItems(Object.values(cart));
  if (TIP_PERCENT > 0) {
  var tipAmt = Math.round(CHECKOUT_BASE_TOTAL * TIP_PERCENT / 100);
  items.push({ name: 'Propina (' + TIP_PERCENT + '%)', price: tipAmt, qty: 1 });
@@ -3090,6 +3429,7 @@ function submitOrder() {
  address: fullAddress(),
  orderRef: orderRef,
  orderNote: getF('fRef'),
+ dietary: dietaryText(),
  couponCode: promoCode,
  clientDiscount: clientDisc
  })
@@ -3111,6 +3451,7 @@ function submitOrder() {
  saveData(true, true);
  consumeLoyaltyCoupon();
  checkLoyalty();
+ document.getElementById('transferData').style.display = 'none'; document.getElementById('receiptBox').style.display = 'none'; document.getElementById('receiptDone').style.display = 'none'; document.querySelector('#successScreen .success-h').textContent = 'Pedido confirmado';
  var names = {card:'Tarjeta de debito/credito', apple:'Apple Pay', transfer:'Transferencia SPEI'};
  document.getElementById('step2').style.display = 'none';
  var msg = '';
@@ -3131,7 +3472,7 @@ function submitOrder() {
 
 function saveData(withCard, isFinal) {
  if (!saveDataOn) return;
- var data = {nombre:getF('fNombre'),tel:getF('fTel'),email:getF('fEmail'),bday:getF('fBday'),calle:getF('fCalle'),numExt:getF('fNumExt'),numInt:getF('fNumInt'),cp:getF('fCP'),colonia:getF('fColonia'),municipio:getF('fMun'),estado:getF('fEdo'),ref:getF('fRef'),ts:new Date().toISOString()};
+ var data = {nombre:getF('fNombre'),tel:getF('fTel'),email:getF('fEmail'),bday:getF('fBday'),calle:getF('fCalle'),numExt:getF('fNumExt'),numInt:getF('fNumInt'),cp:getF('fCP'),colonia:getF('fColonia'),municipio:getF('fMun'),estado:getF('fEdo'),ref:getF('fRef'),dietTags:dietTags('dChips').join('|'),dietTxt:getF('fDiet'),ts:new Date().toISOString()};
  try {
  var prevRaw = localStorage.getItem(STORE);
  var prev = prevRaw ? JSON.parse(prevRaw) : {};
@@ -3230,7 +3571,8 @@ function successWA() {
 
 
 
- items.forEach(function(v){msg+='- '+v.name+' ('+v.qty+') x'+v.count+' = '+fmt(v.price*v.count)+'\n';});
+ items.forEach(function(v){msg+='- '+v.name+' ('+v.qty+') x'+v.count+' = '+fmt(v.price*v.count)+'\n'+(v.note?'   Nota: '+v.note+'\n':'');});
+ var dtx=dietaryText(); if(dtx) msg+='\n*Alergias / especificaciones: '+dtx+'*\n';
  msg+='\n*Total sin envío: '+fmt(total)+'*\n\n*Entrega:*\n';
 
 
@@ -3326,6 +3668,25 @@ function getLoyaltyDiscount(cartItems) {
  return Math.round(frozenSub * loyaltyCoupon.pct);
 }
 
+function finishOrderEffects() {
+ try {
+ var pend = JSON.parse(localStorage.getItem('pp_pending') || 'null');
+ if (!pend) return;
+ if (pend.code) { appliedLoyaltyCode = pend.code; consumeLoyaltyCoupon(); }
+ if (pend.frozen) {
+ var d = JSON.parse(localStorage.getItem(STORE) || 'null');
+ if (!d && typeof acc !== 'undefined' && acc.user) d = {};
+ if (d) {
+ d.frozenCount = (d.frozenCount || 0) + 1;
+ localStorage.setItem(STORE, JSON.stringify(d));
+ if (d.frozenCount % LOYALTY_EVERY === 0) generateLoyaltyCoupon(d.frozenCount);
+ }
+ }
+ localStorage.removeItem('pp_pending');
+ localStorage.removeItem('pp_draft');
+ } catch(e) {}
+ if (typeof pushLoyalty === 'function') pushLoyalty();
+}
 function consumeLoyaltyCoupon() {
  if (!appliedLoyaltyCode) return;
  try {
@@ -3381,10 +3742,10 @@ function buildCursoSel(tipo, n) {
   for (var i = 0; i < n; i++) {
     (function(idx) {
       var row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;gap:8px';
-      row.innerHTML = '<span style="font-size:11px;color:var(--muted);min-width:60px">Sesion ' + (idx+1) + ':</span>' +
-        '<select data-tipo="' + tipo + '" data-idx="' + idx + '" style="flex:1;background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--muted);font-size:13px;appearance:none">' +
-        '<option value="">-- Elige un platillo --</option>' +
+      row.className = 'cs-row';
+      row.innerHTML = '<span style="font-size:11px;color:var(--muted);min-width:60px">' + (tipo === 'pareja' ? 'Platillo ' : 'Sesión ') + (idx+1) + ':</span>' +
+        '<select data-tipo="' + tipo + '" data-idx="' + idx + '" style="background:var(--s2);border:.5px solid var(--border);border-radius:7px;padding:11px 12px;color:var(--text);font-size:13px;appearance:none">' +
+        '<option value="">Elige un platillo</option>' +
         CURSO_PLATILLOS.map(function(p){return '<option value="' + p + '">' + p + '</option>';}).join('') +
         '</select>';
       var sel = row.querySelector('select');
@@ -3691,7 +4052,7 @@ function crearMembresiaWA() {
   var msg = 'Hola, quiero crear mi Membresía Punto & Pausa.\n\n' +
     'Frecuencia: ' + freq + '\n' +
     'Recordatorio semanal: ' + recordatorio + '\n\n' +
-    'Entiendo que el cargo automático se hace los martes, que si el cargo es rechazado no se realizará la entrega, y que esta membresía tiene una permanencia mínima de 6 meses.\n\n' +
+    'Entiendo que el cargo automático se hace los martes, que si el cargo es rechazado no se realizará la entrega, y que esta membresía tiene una permanencia mínima de 3 meses.\n\n' +
     'Por favor indíquenme cómo activar el cobro automático. Una vez activa, entraré a elegir mi menú semanal.';
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg));
 }
@@ -4563,15 +4924,328 @@ function showPayResult(title, text, ref) {
     };
   }
 }
+// ============================================================
+// MI CUENTA
+// ============================================================
+var acc = { token: null, user: null, orders: [], members: [], view: 'login', tab: 'pedidos', email: '' };
+try { acc.token = localStorage.getItem('pp_token'); } catch(e) {}
+var accEsc = function(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+function accApi(action, data) {
+ var h = {'Content-Type':'application/json'}; if (acc.token) h.Authorization = 'Bearer ' + acc.token;
+ return fetch('/.netlify/functions/account', { method:'POST', headers:h, body: JSON.stringify(Object.assign({action: action}, data || {})) })
+ .then(function(r) { return r.json().catch(function() { return {ok:false, error:'Error de conexión'}; }); })
+ .catch(function() { return {ok:false, error:'No hay conexión. Intenta de nuevo.'}; });
+}
+function accSet(res) {
+ if (res.token) { acc.token = res.token; try { localStorage.setItem('pp_token', res.token); } catch(e) {} }
+ if (res.user) acc.user = res.user;
+ if (res.orders) acc.orders = res.orders;
+ if (res.memberships) acc.members = res.memberships;
+ accHeaderBtn(); syncLoyaltyFromAccount(); applyAccountToCheckout();
+}
+function accLogout() {
+ acc.token = null; acc.user = null; acc.orders = []; acc.members = [];
+ try { localStorage.removeItem('pp_token'); } catch(e) {}
+ accHeaderBtn(); applyAccountToCheckout(); acc.view = 'login'; accRender();
+}
+function accInitial() { var n = (acc.user && ((acc.user.profile || {}).nombre || acc.user.email)) || '?'; return accEsc(n.trim().charAt(0).toUpperCase()); }
+function accAvatar(size) {
+ var st = 'width:' + size + 'px;height:' + size + 'px;border-radius:50%;flex-shrink:0;';
+ if (acc.user && acc.user.photo) return '<img src="' + acc.user.photo + '" alt="" style="' + st + 'object-fit:cover;border:1px solid var(--gold)">';
+ return '<div style="' + st + 'background:var(--s2);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:' + Math.round(size * .45) + 'px">' + accInitial() + '</div>';
+}
+function accHeaderBtn() {
+ var b = document.getElementById('btnAccount'); if (!b) return;
+ var icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+ if (acc.user) b.innerHTML = accAvatar(22) + '<span> Mi cuenta</span>';
+ else b.innerHTML = icon + '<span> Entrar</span>';
+}
+function openAccount() {
+ acc.view = acc.user ? 'home' : 'login'; acc.tab = 'pedidos';
+ document.getElementById('accOv').classList.add('on');
+ accRender();
+ if (acc.user) accRefresh();
+}
+function closeAccount() { document.getElementById('accOv').classList.remove('on'); }
+function accRefresh() {
+ if (!acc.token) return Promise.resolve();
+ return accApi('me').then(function(r) {
+ if (r.ok) { accSet(r); if (document.getElementById('accOv').classList.contains('on') && acc.view === 'home') accRender(); }
+ else if (/sesión|Cuenta no/i.test(r.error || '')) { acc.token = null; acc.user = null; try { localStorage.removeItem('pp_token'); } catch(e) {} accHeaderBtn(); applyAccountToCheckout(); }
+ });
+}
+function accMsg(t, ok) { var el = document.getElementById('accMsg'); if (el) { el.textContent = t || ''; el.style.color = ok ? 'var(--gold)' : '#e07a6a'; } }
+function accBusy(btnId, on, label) { var b = document.getElementById(btnId); if (b) { b.disabled = on; b.style.opacity = on ? '.6' : '1'; if (label) b.textContent = on ? 'Un momento...' : label; } }
+function accGo(v) { acc.view = v; accRender(); }
+var accTitles = { login:'Entrar', signup:'Crear cuenta', verify:'Confirma tu correo', forgot:'Contraseña olvidada', reset:'Nueva contraseña', home:'Mi cuenta' };
+function accRender() {
+ var body = document.getElementById('accBody'), v = acc.view;
+ document.getElementById('accTitle').textContent = accTitles[v] || 'Mi cuenta';
+ var f = function(id, label, type, ph, extra) { return '<div class="field"><label>' + label + '</label><input type="' + type + '" id="' + id + '" placeholder="' + (ph || '') + '" ' + (extra || '') + '></div>'; };
+ var link = function(t, fn) { return '<button type="button" onclick="' + fn + '" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:13px;text-decoration:underline;padding:6px">' + t + '</button>'; };
+ var msg = '<div id="accMsg" style="font-size:12px;min-height:18px;margin:2px 0 10px;line-height:1.5"></div>';
+ if (v === 'login') {
+ body.innerHTML = '<div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">Entra para ver tus pedidos, guardar tus datos y repetir tus compras.</div>' +
+ f('accEmail','Correo electrónico','email','tucorreo@ejemplo.com','autocomplete="email"') + f('accPass','Contraseña','password','','autocomplete="current-password"') + msg +
+ '<button class="btn-primary" id="accGoBtn" onclick="accDoLogin()">Entrar</button>' +
+ '<div style="display:flex;justify-content:space-between;margin-top:10px">' + link('Crear cuenta','accGo(\'signup\')') + link('Olvidé mi contraseña','accGo(\'forgot\')') + '</div>';
+ if (acc.email) document.getElementById('accEmail').value = acc.email;
+ } else if (v === 'signup') {
+ body.innerHTML = f('accName','Nombre','text','Tu nombre','autocomplete="name"') + f('accEmail','Correo electrónico','email','tucorreo@ejemplo.com','autocomplete="email"') +
+ f('accPass','Contraseña (mínimo 8 caracteres)','password','','autocomplete="new-password"') + msg +
+ '<button class="btn-primary" id="accGoBtn" onclick="accDoSignup()">Crear cuenta</button>' +
+ '<div style="margin-top:10px">' + link('Ya tengo cuenta','accGo(\'login\')') + '</div>';
+ } else if (v === 'verify') {
+ body.innerHTML = '<div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">Te enviamos un código de 6 números a <b style="color:var(--text)">' + accEsc(acc.email) + '</b>. Escríbelo aquí. Revisa también la carpeta de spam.</div>' +
+ f('accCode','Código','text','000000','inputmode="numeric" maxlength="6" autocomplete="one-time-code"') + msg +
+ '<button class="btn-primary" id="accGoBtn" onclick="accDoVerify()">Confirmar</button><div style="margin-top:10px">' + link('Volver','accGo(\'signup\')') + '</div>';
+ } else if (v === 'forgot') {
+ body.innerHTML = '<div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">Escribe tu correo y te enviamos un código para elegir una contraseña nueva.</div>' +
+ f('accEmail','Correo electrónico','email','tucorreo@ejemplo.com') + msg +
+ '<button class="btn-primary" id="accGoBtn" onclick="accDoForgot()">Enviar código</button><div style="margin-top:10px">' + link('Volver','accGo(\'login\')') + '</div>';
+ if (acc.email) document.getElementById('accEmail').value = acc.email;
+ } else if (v === 'reset') {
+ body.innerHTML = '<div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">Si ese correo tiene cuenta, te enviamos un código. Escríbelo y elige tu contraseña nueva.</div>' +
+ f('accCode','Código','text','000000','inputmode="numeric" maxlength="6"') + f('accPass','Contraseña nueva (mínimo 8 caracteres)','password','','autocomplete="new-password"') + msg +
+ '<button class="btn-primary" id="accGoBtn" onclick="accDoReset()">Cambiar contraseña</button>';
+ } else { accRenderHome(); }
+}
+function accDoLogin() {
+ var e = document.getElementById('accEmail').value.trim(), p = document.getElementById('accPass').value;
+ if (!e || !p) { accMsg('Escribe tu correo y contraseña'); return; }
+ acc.email = e; accBusy('accGoBtn', true, 'Entrar');
+ accApi('login', {email: e, password: p}).then(function(r) {
+ if (!r.ok) { accBusy('accGoBtn', false, 'Entrar'); accMsg(r.error); return; }
+ accSet(r); acc.tab = 'pedidos'; acc.view = 'home'; accRender();
+ });
+}
+function accDoSignup() {
+ var n = document.getElementById('accName').value.trim(), e = document.getElementById('accEmail').value.trim(), p = document.getElementById('accPass').value;
+ if (!n || !e || p.length < 8) { accMsg('Escribe tu nombre, tu correo y una contraseña de al menos 8 caracteres'); return; }
+ acc.email = e; accBusy('accGoBtn', true, 'Crear cuenta');
+ accApi('signup', {nombre: n, email: e, password: p}).then(function(r) {
+ if (!r.ok) { accBusy('accGoBtn', false, 'Crear cuenta'); accMsg(r.error); return; }
+ acc.view = 'verify'; accRender();
+ });
+}
+function accDoVerify() {
+ var c = document.getElementById('accCode').value.trim();
+ if (c.length !== 6) { accMsg('El código tiene 6 números'); return; }
+ accBusy('accGoBtn', true, 'Confirmar');
+ accApi('verify', {email: acc.email, code: c}).then(function(r) {
+ if (!r.ok) { accBusy('accGoBtn', false, 'Confirmar'); accMsg(r.error); return; }
+ accSet(r); acc.tab = 'datos'; acc.view = 'home'; accRender(); showToast('Cuenta creada. Completa tus datos para pedir más rápido.');
+ });
+}
+function accDoForgot() {
+ var e = document.getElementById('accEmail').value.trim();
+ if (!e) { accMsg('Escribe tu correo'); return; }
+ acc.email = e; accBusy('accGoBtn', true, 'Enviar código');
+ accApi('forgot', {email: e}).then(function() { acc.view = 'reset'; accRender(); });
+}
+function accDoReset() {
+ var c = document.getElementById('accCode').value.trim(), p = document.getElementById('accPass').value;
+ if (c.length !== 6 || p.length < 8) { accMsg('Escribe el código y una contraseña de al menos 8 caracteres'); return; }
+ accBusy('accGoBtn', true, 'Cambiar contraseña');
+ accApi('reset', {email: acc.email, code: c, password: p}).then(function(r) {
+ if (!r.ok) { accBusy('accGoBtn', false, 'Cambiar contraseña'); accMsg(r.error); return; }
+ accSet(r); acc.tab = 'pedidos'; acc.view = 'home'; accRender(); showToast('Contraseña actualizada');
+ });
+}
+
+function accRenderHome() {
+ var u = acc.user, p = u.profile || {}, body = document.getElementById('accBody');
+ var tabs = [['pedidos','Pedidos'],['datos','Mis datos'],['lealtad','Lealtad'],['membresia','Membresía']];
+ var th = '<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;border-bottom:.5px solid var(--border)">' + tabs.map(function(t) {
+ var on = acc.tab === t[0];
+ return '<button type="button" onclick="acc.tab=\'' + t[0] + '\';accRender()" style="background:none;border:none;border-bottom:2px solid ' + (on ? 'var(--gold)' : 'transparent') + ';color:' + (on ? 'var(--gold)' : 'var(--muted)') + ';padding:10px 8px;font-size:13px;cursor:pointer;white-space:nowrap">' + t[1] + '</button>';
+ }).join('') + '</div>';
+ var head = '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">' + accAvatar(54) +
+ '<div style="flex:1;min-width:0"><div style="font-family:var(--serif);font-size:18px;color:var(--text)">' + accEsc(p.nombre || 'Mi perfil') + '</div><div style="font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis">' + accEsc(u.email) + '</div></div>' +
+ '<button type="button" onclick="accLogout()" style="background:none;border:.5px solid var(--border);color:var(--muted);border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer">Salir</button></div>';
+ var c = '';
+ if (acc.tab === 'pedidos') c = accTabOrders();
+ else if (acc.tab === 'datos') c = accTabData();
+ else if (acc.tab === 'lealtad') c = accTabLoyalty();
+ else c = accTabMembership();
+ body.innerHTML = head + th + c;
+ if (acc.tab === 'datos') { accFillBday(); dietBuild('apDChips', false); dietSetTags('apDChips', ((acc.user.profile || {}).dietTags || '').split('|')); }
+}
+function accDate(iso) { try { return new Date(iso).toLocaleDateString('es-MX', {day:'numeric', month:'long', year:'numeric'}); } catch(e) { return ''; } }
+function accTabOrders() {
+ if (!acc.orders.length) return '<div style="font-size:13px;color:var(--muted);line-height:1.7;text-align:center;padding:24px 8px">Aún no tienes pedidos en tu cuenta.<br>Cuando hagas uno con este correo, aparecerá aquí.</div>';
+ return acc.orders.map(function(o, i) {
+ var items = (o.items || []).filter(function(x) { return !/^Propina/.test(x.name); }).map(function(x) { return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);padding:2px 0"><span>' + accEsc(x.name) + ' x' + x.qty + '</span></div>'; }).join('');
+ var pend = o.status === 'pending_payment';
+ return '<div style="background:var(--s2);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px">' +
+ '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="color:var(--gold);font-size:13px">' + accEsc(o.ref) + '</b><span style="font-size:11px;color:var(--muted)">' + accDate(o.createdAt) + '</span></div>' +
+ '<div style="display:inline-block;margin:8px 0;padding:3px 10px;border:.5px solid var(--gold);border-radius:20px;font-size:11px;color:var(--gold)">' + accEsc(o.statusLabel || o.status) + '</div>' +
+ items + '<div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:.5px solid var(--border);font-size:13px"><span style="color:var(--muted)">Total</span><b style="color:var(--text)">' + fmt(o.total || 0) + '</b></div>' +
+ (pend ? '<div style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px">Si ya transferiste, envíanos tu comprobante con tu número de pedido.</div><button class="btn-sec" style="margin-top:8px" onclick="accReceiptWA(' + i + ')">Enviar comprobante por WhatsApp</button>' : '') +
+ '<button class="btn-primary" style="margin-top:10px" onclick="repeatOrder(' + i + ')">Repetir este pedido</button></div>';
+ }).join('');
+}
+function accReceiptWA(i) { var o = acc.orders[i]; if (o) window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, hice mi pedido ' + o.ref + ' por transferencia. Te envío mi comprobante.')); }
+function repeatOrder(i) {
+ var o = acc.orders[i]; if (!o) return;
+ var cat = catalogMap(), added = 0, skipped = [];
+ (o.items || []).forEach(function(it) {
+ if (/^Propina/.test(it.name)) return;
+ var q = Math.max(1, it.qty | 0), c = cat[it.name];
+ if (c) { for (var k = 0; k < q; k++) addCart(c.id, it.name, c.price, c.qty); if (it.note && cart[c.id]) cart[c.id].note = String(it.note).slice(0, 150); added += q; }
+ else if (/^(Lunch Box|Kids Box)/.test(it.name)) { lbN++; var pr = LB_PRICES[/^Kids/.test(it.name) ? 'kids' : 'adult']; for (var j = 0; j < q; j++) addCart('lb' + lbN, it.name, pr, '1 box'); if (it.note && cart['lb' + lbN]) cart['lb' + lbN].note = String(it.note).slice(0, 150); added += q; }
+ else skipped.push(it.name.split(':')[0]);
+ });
+ renderCart(); closeAccount();
+ if (added) { var cp = document.getElementById('cartPanel'); if (cp && !cp.classList.contains('on')) showCart(); }
+ showToast(added ? ('Agregamos ' + added + ' producto' + (added > 1 ? 's' : '') + ' a tu carrito con los precios de hoy.' + (skipped.length ? ' No pudimos repetir: ' + skipped.join(', ') + ' (arma de nuevo).' : '')) : 'Esos productos hay que armarlos de nuevo.');
+}
+function accTabData() {
+ var p = (acc.user.profile || {});
+ var fld = function(id, label, val, extra) { return '<div class="field"><label>' + label + '</label><input type="text" id="' + id + '" value="' + accEsc(val || '') + '" ' + (extra || '') + '></div>'; };
+ var meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+ var od = '<option value="">Día</option>'; for (var d = 1; d <= 31; d++) od += '<option value="' + (d < 10 ? '0' : '') + d + '">' + d + '</option>';
+ var om = '<option value="">Mes</option>' + meses.map(function(m, i) { return '<option value="' + (i < 9 ? '0' : '') + (i + 1) + '">' + m + '</option>'; }).join('');
+ return '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">' + accAvatar(64) +
+ '<div style="flex:1"><label style="display:inline-block;background:var(--s2);border:.5px solid var(--borderg);color:var(--gold);border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer">' + (acc.user.photo ? 'Cambiar foto' : 'Agregar foto') + '<input type="file" accept="image/*" onchange="accPhoto(this)" style="display:none"></label>' +
+ (acc.user.photo ? ' <button type="button" onclick="accPhotoRemove()" style="background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:8px">Quitar</button>' : '') +
+ '<div style="font-size:11px;color:var(--muted);margin-top:6px">La foto es opcional.</div></div></div>' +
+ fld('apNombre','Nombre completo',p.nombre) + fld('apTel','Teléfono celular',p.tel,'inputmode="numeric"') +
+ '<div class="field"><label>Fecha de cumpleaños <span class="opt">(opcional)</span></label><div class="field-row"><select id="apBdD">' + od + '</select><select id="apBdM">' + om + '</select></div></div>' +
+ '<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px">Dirección de entrega</div>' +
+ fld('apCalle','Calle',p.calle) + '<div class="field-row">' + fld('apNumExt','No. exterior',p.numExt) + fld('apNumInt','No. interior',p.numInt) + '</div>' +
+ fld('apCP','Código postal',p.cp,'inputmode="numeric" maxlength="5"') + fld('apColonia','Colonia',p.colonia) + '<div class="field-row">' + fld('apMun','Municipio o alcaldía',p.municipio) + fld('apEdo','Estado',p.estado) + '</div>' +
+ fld('apRef','Referencias para el repartidor',p.ref) +
+ '<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:18px 0 6px">Alergias y especificaciones</div><div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5">Se llenan solas cuando haces un pedido.</div><div class="dchips" id="apDChips"></div><div class="field" style="margin-top:12px"><label>Otras alergias o indicaciones</label><textarea id="apDiet" maxlength="300">' + accEsc(p.dietTxt || '') + '</textarea></div>' +
+ '<div id="accMsg" style="font-size:12px;min-height:18px;margin:2px 0 10px"></div>' +
+ '<button class="btn-primary" id="accSaveBtn" onclick="accSaveProfile()">Guardar mis datos</button>' +
+ '<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px">Cambiar contraseña</div>' +
+ '<div class="field"><label>Contraseña actual</label><input type="password" id="apOldPw" autocomplete="current-password"></div>' +
+ '<div class="field"><label>Contraseña nueva (mínimo 8 caracteres)</label><input type="password" id="apNewPw" autocomplete="new-password"></div>' +
+ '<div id="accMsg2" style="font-size:12px;min-height:18px;margin:2px 0 10px"></div><button class="btn-sec" onclick="accChangePw()">Cambiar contraseña</button>';
+}
+function accFillBday() {
+ var b = ((acc.user.profile || {}).bday || '').split('-');
+ if (b.length === 3) { document.getElementById('apBdD').value = b[2]; document.getElementById('apBdM').value = b[1]; }
+}
+function accSaveProfile() {
+ var g = function(id) { return document.getElementById(id).value.trim(); };
+ var d = document.getElementById('apBdD').value, m = document.getElementById('apBdM').value;
+ var profile = { nombre: g('apNombre'), tel: g('apTel'), bday: (d && m) ? ('2000-' + m + '-' + d) : '', calle: g('apCalle'), numExt: g('apNumExt'), numInt: g('apNumInt'), cp: g('apCP'), colonia: g('apColonia'), municipio: g('apMun'), estado: g('apEdo'), ref: g('apRef'), dietTags: dietTags('apDChips').join('|'), dietTxt: g('apDiet') };
+ accBusy('accSaveBtn', true, 'Guardar mis datos');
+ accApi('update', {profile: profile}).then(function(r) {
+ accBusy('accSaveBtn', false, 'Guardar mis datos');
+ if (!r.ok) { accMsg(r.error); return; }
+ acc.user = r.user; accHeaderBtn(); accMsg('Tus datos quedaron guardados.', true);
+ });
+}
+function accChangePw() {
+ var el = document.getElementById('accMsg2'), o = document.getElementById('apOldPw').value, n = document.getElementById('apNewPw').value;
+ if (!o || n.length < 8) { el.style.color = '#e07a6a'; el.textContent = 'Escribe tu contraseña actual y una nueva de al menos 8 caracteres'; return; }
+ accApi('password', {oldPassword: o, password: n}).then(function(r) {
+ el.style.color = r.ok ? 'var(--gold)' : '#e07a6a'; el.textContent = r.ok ? 'Contraseña actualizada.' : r.error;
+ if (r.ok) { document.getElementById('apOldPw').value = ''; document.getElementById('apNewPw').value = ''; }
+ });
+}
+function accPhoto(inp) {
+ var f = inp.files && inp.files[0]; if (!f) return;
+ var url = URL.createObjectURL(f), img = new Image();
+ img.onload = function() {
+ var s = 240, c = document.createElement('canvas'); c.width = s; c.height = s;
+ var w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h);
+ var ctx = c.getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, s, s);
+ ctx.drawImage(img, (w - m) / 2, (h - m) / 2, m, m, 0, 0, s, s); URL.revokeObjectURL(url);
+ accApi('update', {photo: c.toDataURL('image/jpeg', 0.8)}).then(function(r) {
+ if (!r.ok) { showToast(r.error || 'No se pudo guardar la foto'); return; }
+ var snap = accSnap(); acc.user = r.user; accHeaderBtn(); accRender(); accUnsnap(snap);
+ });
+ };
+ img.onerror = function() { URL.revokeObjectURL(url); showToast('No pudimos leer esa foto. Prueba con otra.'); };
+ img.src = url;
+}
+var AP_IDS = ['apNombre','apTel','apBdD','apBdM','apCalle','apNumExt','apNumInt','apCP','apColonia','apMun','apEdo','apRef','apDiet'];
+function accSnap() { var o = {}; AP_IDS.forEach(function(id) { var el = document.getElementById(id); if (el) o[id] = el.value; }); o._dc = dietTags('apDChips'); return o; }
+function accUnsnap(o) { AP_IDS.forEach(function(id) { var el = document.getElementById(id); if (el && o[id] !== undefined) el.value = o[id]; }); if (o._dc) dietSetTags('apDChips', o._dc); }
+function accPhotoRemove() { var snap = accSnap(); accApi('update', {photo: ''}).then(function(r) { if (r.ok) { acc.user = r.user; accHeaderBtn(); accRender(); accUnsnap(snap); } }); }
+function accTabLoyalty() {
+ var d = {}; try { d = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e) {}
+ var n = d.frozenCount || 0, inCycle = n % LOYALTY_EVERY, left = LOYALTY_EVERY - inCycle;
+ var bars = ''; for (var i = 0; i < LOYALTY_EVERY; i++) bars += '<div style="flex:1;height:6px;border-radius:3px;background:' + (i < inCycle ? 'var(--gold)' : 'var(--s2)') + '"></div>';
+ var cp = null; try { cp = JSON.parse(localStorage.getItem('pyp_loyalty_coupon') || 'null'); } catch(e) {}
+ var cpOk = cp && !cp.used && cp.expiry > Date.now();
+ var bd = null; try { bd = JSON.parse(localStorage.getItem('pyp_coupon') || 'null'); } catch(e) {}
+ var bdOk = bd && bd.expiry > Date.now();
+ var card = function(t, code, sub) { return '<div style="border:.5px dashed var(--gold);border-radius:12px;padding:14px;margin-top:12px"><div style="font-size:12px;color:var(--muted)">' + t + '</div><div style="font-family:monospace;font-size:18px;color:var(--gold);margin:4px 0">' + accEsc(code) + '</div><div style="font-size:12px;color:var(--muted)">' + sub + '</div></div>'; };
+ return '<div style="background:var(--s2);border:.5px solid var(--border);border-radius:12px;padding:16px"><div style="font-size:14px;color:var(--text);font-weight:600;margin-bottom:10px">Tarjeta de lealtad</div><div style="display:flex;gap:6px;margin-bottom:12px">' + bars + '</div>' +
+ '<div style="font-size:13px;color:var(--muted);line-height:1.6">Llevas <b style="color:var(--text)">' + inCycle + ' de ' + LOYALTY_EVERY + '</b> pedidos de Frozen Packs. Te faltan ' + left + ' para obtener <b style="color:var(--gold)">' + Math.round(LOYALTY_PCT * 100) + '% de descuento</b> en tu siguiente pedido.</div></div>' +
+ (cpOk ? card('Tienes un cupón de lealtad', cp.code, 'Se aplica solo en tu próxima compra. Válido hasta el ' + accEsc(cp.expiryStr || '')) : '') +
+ (bdOk ? card('Cupón de cumpleaños', bd.code, 'Válido hasta el ' + accEsc(bd.expiryStr || '')) : '') +
+ (!cpOk && !bdOk ? '<div style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6">Tus cupones aparecerán aquí y se guardan en tu cuenta, no solo en tu celular.</div>' : '');
+}
+function accTabMembership() {
+ if (!acc.members.length) return '<div style="font-size:13px;color:var(--muted);line-height:1.7;text-align:center;padding:24px 8px">Aún no tienes una membresía.</div>';
+ var lbl = { active: 'Activa', canceled: 'Cancelada' };
+ return acc.members.map(function(m) {
+ return '<div style="background:var(--s2);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--text);font-size:14px">Membresía ' + accEsc(m.freq || '') + '</b><span style="font-size:11px;padding:3px 10px;border:.5px solid var(--gold);border-radius:20px;color:var(--gold)">' + (lbl[m.status] || accEsc(m.status)) + '</span></div><div style="font-size:12px;color:var(--muted);margin-top:6px">Desde el ' + accDate(m.since) + (m.endedAt ? '. Terminó el ' + accDate(m.endedAt) : '') + '</div></div>';
+ }).join('') + '<div style="font-size:12px;color:var(--muted);line-height:1.6">Para cambiar o cancelar tu membresía, escríbenos por WhatsApp.</div>';
+}
+
+// ---- Lealtad guardada en la cuenta ----
+function syncLoyaltyFromAccount() {
+ if (!acc.user) return;
+ try {
+ var d = JSON.parse(localStorage.getItem(STORE) || 'null') || {};
+ var sv = acc.user.loyalty || {frozenCount: 0, coupon: null};
+ var fc = Math.max(d.frozenCount || 0, sv.frozenCount || 0);
+ var lc = JSON.parse(localStorage.getItem('pyp_loyalty_coupon') || 'null'), c = lc || sv.coupon;
+ if (lc && sv.coupon) {
+ if (lc.code === sv.coupon.code) c = Object.assign({}, lc, {used: !!(lc.used || sv.coupon.used)});
+ else c = (lc.expiry || 0) >= (sv.coupon.expiry || 0) ? lc : sv.coupon;
+ }
+ d.frozenCount = fc; localStorage.setItem(STORE, JSON.stringify(d));
+ if (c) localStorage.setItem('pyp_loyalty_coupon', JSON.stringify(c));
+ loyaltyCoupon = (c && !c.used && c.expiry > Date.now()) ? c : null;
+ checkLoyalty(); renderCart();
+ if (fc !== (sv.frozenCount || 0) || JSON.stringify(c || null) !== JSON.stringify(sv.coupon || null)) pushLoyalty();
+ } catch(e) {}
+}
+function pushLoyalty() {
+ if (!acc.token) return;
+ try {
+ var d = JSON.parse(localStorage.getItem(STORE) || '{}'), lc = JSON.parse(localStorage.getItem('pyp_loyalty_coupon') || 'null');
+ accApi('loyalty', {loyalty: {frozenCount: d.frozenCount || 0, coupon: lc}}).then(function(r) { if (r.ok && acc.user) acc.user.loyalty = r.loyalty; });
+ } catch(e) {}
+}
+
+// ---- Autollenado del pago con los datos de la cuenta ----
+function applyAccountToCheckout() {
+ var em = document.getElementById('fEmail'), hint = document.getElementById('accHint');
+ if (!em) return;
+ if (!acc.user) { em.readOnly = false; if (hint) hint.style.display = 'block'; return; }
+ if (hint) hint.style.display = 'none';
+ var p = acc.user.profile || {};
+ var fill = function(id, v) { var el = document.getElementById(id); if (el && !el.value && v) el.value = v; };
+ fill('fNombre', p.nombre); fill('fTel', p.tel); fill('fCalle', p.calle); fill('fNumExt', p.numExt); fill('fNumInt', p.numInt); fill('fRef', p.ref);
+ if ((p.dietTags || p.dietTxt) && !dietOK()) dietSet(p.dietTags ? p.dietTags.split('|') : [], p.dietTxt || '');
+ em.value = acc.user.email; em.readOnly = true;
+ if (p.bday && !document.getElementById('fBday').value) { setF('fBday', p.bday); loadBday(); }
+ if (p.cp && !document.getElementById('fCP').value) { setF('fCP', p.cp); onCPInput(p.cp, p.colonia); }
+}
+dietBuild('dChips', true);
+accHeaderBtn();
+if (acc.token) accRefresh();
+
+loadCart(); renderCart();
 try {
   var qs = new URLSearchParams(window.location.search);
   if (qs.get('pago') === 'exito') {
-    cart = {}; renderCart();
+    cart = {}; renderCart(); finishOrderEffects();
     var oref = (qs.get('ref') || '').replace(/[^A-Z0-9-]/g, '');
     if (!oref) { try { oref = (JSON.parse(localStorage.getItem('pp_last_order') || '{}').ref || '').replace(/[^A-Z0-9-]/g, ''); } catch(e) {} }
     showPayResult('Pago recibido', 'Gracias por tu compra. Te contactaremos por WhatsApp para confirmar tu pedido y la entrega.', oref);
   } else if (qs.get('pago') === 'cancelado') {
-    showToast('El pago fue cancelado. Tu carrito sigue guardado.');
+    resumeCheckout();
+    showToast('El pago no se completó. Tu pedido sigue aquí: puedes cambiarlo o pagar.');
   } else if (qs.get('membresia') === 'activa') {
     showPayResult('Membresia activa', 'Gracias por unirte. Te contactaremos por WhatsApp para confirmar tu primera entrega.');
   } else if (qs.get('membresia') === 'cancelada') {

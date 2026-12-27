@@ -11,7 +11,7 @@ const fail = (code, error) => out(code, { ok: false, error });
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 120);
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const CODE_MIN = 15, TOKEN_DAYS = 30;
-const PROFILE_FIELDS = { nombre: 120, tel: 30, bday: 12, calle: 160, numExt: 20, numInt: 20, cp: 6, colonia: 120, municipio: 120, estado: 80, ref: 300 };
+const PROFILE_FIELDS = { nombre: 120, tel: 30, bday: 12, calle: 160, numExt: 20, numInt: 20, cp: 6, colonia: 120, municipio: 120, estado: 80, ref: 300, dietTags: 200, dietTxt: 300 };
 
 function ip(event) { return (event.headers && (event.headers['x-nf-client-connection-ip'] || event.headers['x-forwarded-for'])) || 'ip'; }
 function publicUser(u) {

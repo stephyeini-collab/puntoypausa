@@ -33,10 +33,19 @@ exports.handler = async function (event) {
           const amount = (session.amount_total / 100).toLocaleString('es-MX');
           let itemsText = '';
           let itemsList = [];
+          // Alergias / especificaciones y notas por platillo (vienen en la metadata)
+          const diet = String(m.dietary || '').trim();
+          const hasDiet = !!diet && diet !== 'Ninguna';
+          const notesMap = {};
+          [m.itemNotes, m.itemNotes2, m.itemNotes3].filter(Boolean).join('\n').split('\n').forEach(function (l) {
+            const k = l.indexOf('||'); if (k > 0) notesMap[l.slice(0, k)] = l.slice(k + 2);
+          });
+          const noteFor = function (n) { return notesMap[String(n || '').slice(0, 60)] || ''; };
+          const hasNotes = Object.keys(notesMap).length > 0;
           try {
             const li = await stripe.checkout.sessions.listLineItems(session.id, { limit: 50 });
-            itemsText = li.data.map(function (it) { return '- ' + it.description + ' x' + it.quantity; }).join('\n');
-            itemsList = li.data.map(function (it) { return { name: it.description, qty: it.quantity, price: ((it.price && it.price.unit_amount) || 0) / 100 }; });
+            itemsText = li.data.map(function (it) { const nt = noteFor(it.description); return '- ' + it.description + ' x' + it.quantity + (nt ? '\n    Nota: ' + nt : ''); }).join('\n');
+            itemsList = li.data.map(function (it) { const nt = noteFor(it.description); const o = { name: it.description, qty: it.quantity, price: ((it.price && it.price.unit_amount) || 0) / 100 }; if (nt) o.note = nt; return o; });
           } catch (e) { console.error('No se pudieron leer los productos:', e.message); }
           // Guardar el pedido para "Mi cuenta" y avisar al cliente por correo (si está configurado)
           try {
@@ -45,14 +54,15 @@ exports.handler = async function (event) {
             if (cEmail && oRef) {
               await saveOrder(event, { ref: oRef, email: cEmail, method: 'card', status: 'paid', items: itemsList,
                 total: session.amount_total / 100, discount: ((session.total_details && session.total_details.amount_discount) || 0) / 100,
-                address: m.address || '', customerName: name, customerPhone: m.customerPhone || '' });
+                address: m.address || '', customerName: name, customerPhone: m.customerPhone || '', dietary: diet });
               await sendMail({ to: cEmail, subject: 'Recibimos tu pedido ' + oRef,
-                text: 'Hola ' + name + ',\n\nGracias por tu pedido en Punto & Pausa. Recibimos tu pago.\n\nNo. de pedido: ' + oRef + '\nTotal: $' + amount + ' MXN\n\nProductos:\n' + itemsText + '\n\nTe contactaremos por WhatsApp para confirmar tu entrega. Puedes ver tu pedido en Mi cuenta: https://puntoypausa.com\n\nPunto & Pausa' });
+                text: 'Hola ' + name + ',\n\nGracias por tu pedido en Punto & Pausa. Recibimos tu pago.\n\nNo. de pedido: ' + oRef + '\nTotal: $' + amount + ' MXN\n\nProductos:\n' + itemsText + (diet ? '\n\nAlergias y especificaciones: ' + diet : '') + '\n\nTe contactaremos por WhatsApp para confirmar tu entrega. Puedes ver tu pedido en Mi cuenta: https://puntoypausa.com\n\nPunto & Pausa' });
             }
           } catch (e) { console.error('No se pudo guardar el pedido:', e.message); }
           await notifyStephany(
-            'Nuevo pedido pagado\n' +
+            'Nuevo pedido pagado' + (hasDiet ? ' - CON ALERGIAS/ESPECIFICACIONES' : (hasNotes ? ' - con notas' : '')) + '\n' +
             'No. de confirmacion: ' + (m.orderRef || session.client_reference_id || 'sin numero') + '\n\n' +
+            (hasDiet ? '*** ALERGIAS / ESPECIFICACIONES: ' + diet + ' ***\n\n' : (diet ? 'Alergias: ninguna\n\n' : '')) +
             'Cliente: ' + name + '\n' +
             'Tel: ' + (m.customerPhone || '') + '\n' +
             'Email: ' + (m.customerEmail || (session.customer_details && session.customer_details.email) || '') + '\n' +

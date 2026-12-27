@@ -25,13 +25,17 @@ exports.handler = async (event) => {
   let message, opts = {};
   if (stage === 'order') {
     const items = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i =>
-      '- ' + clean(i.name, 160) + ' x' + (Math.max(1, Math.floor(Number(i.qty) || 1))) + '  ' + money((Number(i.price) || 0) * (Math.max(1, Math.floor(Number(i.qty) || 1)))));
+      '- ' + clean(i.name, 160) + ' x' + (Math.max(1, Math.floor(Number(i.qty) || 1))) + '  ' + money((Number(i.price) || 0) * (Math.max(1, Math.floor(Number(i.qty) || 1)))) +
+      (clean(i.note, 150) ? '\n    Nota: ' + clean(i.note, 150) : ''));
     if (!items.length) return { statusCode: 400, headers, body: JSON.stringify({ ok: false, error: 'Pedido vacio' }) };
     const disc = Math.max(0, Math.round(Number(b.discount) || 0));
     const tip = Math.max(0, Math.round(Number(b.tip) || 0));
+    const diet = clean(b.dietary, 300);
+    const hasDiet = !!diet && diet !== 'Ninguna';
     message =
-      'Pedido por TRANSFERENCIA (pendiente de comprobante)\n' +
+      'Pedido por TRANSFERENCIA (pendiente de comprobante)' + (hasDiet ? ' - CON ALERGIAS/ESPECIFICACIONES' : '') + '\n' +
       'No. de confirmacion: ' + ref + '\n\n' +
+      (hasDiet ? '*** ALERGIAS / ESPECIFICACIONES: ' + diet + ' ***\n\n' : (diet ? 'Alergias: ninguna\n\n' : '')) +
       'Cliente: ' + name + '\n' +
       'Tel: ' + phone + '\n' +
       'Email: ' + email + '\n' +
@@ -61,11 +65,12 @@ exports.handler = async (event) => {
   // Guardar para "Mi cuenta" y avisar al cliente (si el correo de tienda está configurado)
   try {
     if (stage === 'order') {
-      const cleanItems = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i => ({ name: clean(i.name, 160), qty: Math.max(1, Math.floor(Number(i.qty) || 1)), price: Number(i.price) || 0 }));
+      const cleanItems = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i => ({ name: clean(i.name, 160), qty: Math.max(1, Math.floor(Number(i.qty) || 1)), price: Number(i.price) || 0, note: clean(i.note, 150) || undefined }));
+      const dietSaved = clean(b.dietary, 300);
       if (email) {
-        await saveOrder(event, { ref, email: email.toLowerCase(), method: 'transfer', status: 'pending_payment', items: cleanItems, total, discount: Math.max(0, Math.round(Number(b.discount) || 0)), tip: Math.max(0, Math.round(Number(b.tip) || 0)), address: clean(b.address, 400), customerName: name, customerPhone: phone });
+        await saveOrder(event, { ref, email: email.toLowerCase(), method: 'transfer', status: 'pending_payment', items: cleanItems, total, discount: Math.max(0, Math.round(Number(b.discount) || 0)), tip: Math.max(0, Math.round(Number(b.tip) || 0)), address: clean(b.address, 400), customerName: name, customerPhone: phone, dietary: dietSaved });
         await sendMail({ to: email, subject: 'Recibimos tu pedido ' + ref,
-          text: 'Hola ' + name + ',\n\nRegistramos tu pedido ' + ref + ' por $' + total.toLocaleString('es-MX') + ' MXN.\n\nPara completarlo, transfiere ese monto a:\nBanco: BBVA\nCLABE: 036180500570867552\nTitular: Stephany Shulamit Eini Calderón\nConcepto: ' + ref + '\n\nDespués adjunta tu comprobante en la página. En cuanto el pago quede reflejado, procederemos a la entrega.\n\nPunto & Pausa' });
+          text: 'Hola ' + name + ',\n\nRegistramos tu pedido ' + ref + ' por $' + total.toLocaleString('es-MX') + ' MXN.\n\nPara completarlo, transfiere ese monto a:\nBanco: BBVA\nCLABE: 036180500570867552\nTitular: Stephany Shulamit Eini Calderón\nConcepto: ' + ref + (dietSaved ? '\n\nAlergias y especificaciones registradas: ' + dietSaved : '') + '\n\nDespués adjunta tu comprobante en la página. En cuanto el pago quede reflejado, procederemos a la entrega.\n\nPunto & Pausa' });
       }
     } else if (email) {
       await setStatus(event, ref, 'receipt_sent');
